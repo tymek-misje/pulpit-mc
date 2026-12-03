@@ -5,35 +5,55 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Pulpit MC</title>
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#e9f1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070b09" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("mc-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Pulpit MC">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%235b9cf5%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-size=%2230%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22700%22 fill=%22%2306142b%22%3EMC%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231d4d3a%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-size=%2230%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22700%22 fill=%22%2306142b%22%3EMC%3C/text%3E%3C/svg%3E">
 <style>
 /* Układ: jedna kolumna (max 760 px), karty spotkań i bloków planu; scena to osobna, zawsze ciemna nakładka. */
 :root{
-  --bg:#f4f5f7; --surface:#ffffff; --surface-2:#eceef2; --line:#dde1e8;
-  --ink:#151820; --ink-2:#5b6271; --accent:#1f5fbf; --accent-ink:#ffffff; --accent-soft:#e2ebf8; --tx-note:#3a6db0;
-  --danger:#b42318; --ok:#1f7a4d; --warn:#9a5b00;
-  --font-ui:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --font-display:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;
-  --r:12px; --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  --bg:#e9f1ec; --surface:#ffffff; --surface-2:#e1ebe5; --line:#cfdcd4;
+  --ink:#0d1611; --ink-2:#4b5a52; --accent:#1d4d3a; --accent-ink:#ffffff; --accent-soft:#d9eadf; --tx-note:#2e7a57;
+  --danger:#b3261e; --ok:#1f7a4d; --warn:#9a5b00;
+  --w1:rgba(140,196,165,.42); --w2:rgba(214,200,140,.26); --w3:rgba(95,191,147,.30);
+  --card-bg:rgba(255,255,255,.76); --card-edge:rgba(255,255,255,.92); --card-shadow:0 1px 3px rgba(0,40,20,.08);
+  --g-bg:linear-gradient(160deg,rgba(255,255,255,.58),rgba(255,255,255,.22) 55%,rgba(255,255,255,.36));
+  --g-edge:inset 1.5px 1.5px 0 rgba(255,255,255,.95),inset -1px -1px 0 rgba(255,255,255,.45),inset 0 0 14px rgba(255,255,255,.4);
+  --g-drop:0 10px 26px -6px rgba(0,40,20,.25);
+  --g-spec:radial-gradient(90% 55% at 25% 0%,rgba(255,255,255,.75),transparent 60%);
+  --g-solid:rgba(246,250,248,.94);
+  --font-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+  --font-display:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+  --r:16px; --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f1115; --surface:#171a21; --surface-2:#1e222b; --line:#2a2f3a;
-  --ink:#eef0f4; --ink-2:#9aa2b1; --accent:#5b9cf5; --accent-ink:#06142b; --accent-soft:#142235; --tx-note:#93b9ee;
-  --danger:#ff8a7a; --ok:#5fd39a; --warn:#f0a640; color-scheme:dark}}
+  --bg:#070b09; --surface:#141a17; --surface-2:#1c2420; --line:#28332d;
+  --ink:#eef5f1; --ink-2:#a0b1a8; --accent:#5fbf93; --accent-ink:#04140c; --accent-soft:#15291f; --tx-note:#8fd3b2;
+  --danger:#ff8a7a; --ok:#5fd39a; --warn:#f0c040;
+  --w1:rgba(29,77,58,.60); --w2:rgba(80,70,20,.22); --w3:rgba(29,77,58,.50);
+  --card-bg:rgba(20,27,23,.82); --card-edge:rgba(255,255,255,.07); --card-shadow:0 1px 3px rgba(0,0,0,.3);
+  --g-bg:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 55%,rgba(255,255,255,.1));
+  --g-edge:inset 1.5px 1.5px 0 rgba(255,255,255,.32),inset -1px -1px 0 rgba(255,255,255,.1),inset 0 0 14px rgba(255,255,255,.07);
+  --g-drop:0 10px 26px -6px rgba(0,0,0,.6);
+  --g-spec:radial-gradient(90% 55% at 25% 0%,rgba(255,255,255,.2),transparent 60%);
+  --g-solid:rgba(24,31,27,.96); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f1115; --surface:#171a21; --surface-2:#1e222b; --line:#2a2f3a;
-  --ink:#eef0f4; --ink-2:#9aa2b1; --accent:#5b9cf5; --accent-ink:#06142b; --accent-soft:#142235; --tx-note:#93b9ee;
-  --danger:#ff8a7a; --ok:#5fd39a; --warn:#f0a640; color-scheme:dark}
+  --bg:#070b09; --surface:#141a17; --surface-2:#1c2420; --line:#28332d;
+  --ink:#eef5f1; --ink-2:#a0b1a8; --accent:#5fbf93; --accent-ink:#04140c; --accent-soft:#15291f; --tx-note:#8fd3b2;
+  --danger:#ff8a7a; --ok:#5fd39a; --warn:#f0c040;
+  --w1:rgba(29,77,58,.60); --w2:rgba(80,70,20,.22); --w3:rgba(29,77,58,.50);
+  --card-bg:rgba(20,27,23,.82); --card-edge:rgba(255,255,255,.07); --card-shadow:0 1px 3px rgba(0,0,0,.3);
+  --g-bg:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 55%,rgba(255,255,255,.1));
+  --g-edge:inset 1.5px 1.5px 0 rgba(255,255,255,.32),inset -1px -1px 0 rgba(255,255,255,.1),inset 0 0 14px rgba(255,255,255,.07);
+  --g-drop:0 10px 26px -6px rgba(0,0,0,.6);
+  --g-spec:radial-gradient(90% 55% at 25% 0%,rgba(255,255,255,.2),transparent 60%);
+  --g-solid:rgba(24,31,27,.96); color-scheme:dark}
 
 [hidden]{display:none!important}
 html,body{background:var(--bg)}
@@ -144,7 +164,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sheet p{margin:0;color:var(--ink-2)}
 .sheet .row{justify-content:flex-end}
 
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:var(--s3);max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:15px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:var(--s3);max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.08);font-size:15px}
 #toast button{background:transparent;border:1px solid currentColor;color:inherit;border-radius:8px;min-height:40px;padding:0 12px;font-weight:700;cursor:pointer}
 .search{min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);width:100%;font-size:16px}
 .search:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
@@ -156,7 +176,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .item-row{display:flex;align-items:stretch}
 .handle{flex:0 0 auto;width:36px;display:flex;align-items:center;justify-content:center;color:var(--ink-2);cursor:grab;touch-action:none;font-size:18px;border-radius:var(--r) 0 0 var(--r);-webkit-user-select:none;user-select:none}
 .item-row .item-head{padding-left:0;min-width:0}
-.item.dragging{box-shadow:0 8px 24px rgba(0,0,0,.25);border-color:var(--accent);position:relative;z-index:3}
+.item.dragging{box-shadow:0 8px 24px rgba(0,0,0,.08);border-color:var(--accent);position:relative;z-index:3}
 body.is-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .actual{color:var(--ink-2);font-style:italic;font-size:13px}
 .gaps{grid-column:1 / -1;display:flex;gap:6px;flex-wrap:wrap}
@@ -250,10 +270,156 @@ details.help p{color:var(--ink);margin:6px 0 0}
 .auth-card .fld textarea{overflow:auto}
 .tab{padding:0 4px;line-height:1.15}
 .sheet .sp{flex:1}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- Wygląd iOS 26: tapeta, liquid glass, pasek na dole ---------- */
+html{background:var(--bg)}
+body{background:transparent;letter-spacing:-.005em;margin:0;min-height:100dvh}
+body::before{display:none}
+.wall{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vmax 45vmax at 0% 0%,var(--w1),transparent 70%),radial-gradient(55vmax 45vmax at 100% 45%,var(--w2),transparent 70%),radial-gradient(70vmax 50vmax at 30% 100%,var(--w3),transparent 70%),var(--bg)}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;display:block;flex:0 0 auto}
+.gl{position:relative;isolation:isolate;background:var(--g-bg);-webkit-backdrop-filter:blur(10px) saturate(200%) brightness(1.05);backdrop-filter:blur(10px) saturate(200%) brightness(1.05);border:0;box-shadow:var(--g-edge),var(--g-drop);color:var(--ink)}
+.gl::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:var(--g-spec);pointer-events:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.gl{background:var(--g-solid)}}
+.topnav{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top,0px) + 10px) max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px))}
+.topnav::before{content:"";position:absolute;inset:0 0 -14px;z-index:-1;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:linear-gradient(color-mix(in srgb,var(--bg) 72%,transparent),transparent);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);pointer-events:none}
+.topnav-in{max-width:728px;margin:0 auto;display:flex;align-items:center;gap:8px;min-width:0}
+.topnav .sp{flex:1}
+.nav-title{flex:1;min-width:0;font-weight:700;font-size:17px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;flex:0 0 auto;color:var(--ink);transition:transform .18s cubic-bezier(.3,1.4,.5,1)}
+.ib:disabled{opacity:.35;cursor:default}
+.pill{display:flex;border-radius:999px;flex:0 0 auto}
+.pill .ib{background:none;box-shadow:none;border:0}
+.pill .ib::before{display:none}
+.ib.has-badge::after{content:"";position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--danger)}
+.segw{flex:1;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:999px;scroll-behavior:smooth}
+.segw.gl{background:var(--g-spec),var(--g-bg)}
+.segw.gl::before{display:none}
+.segw.fade-r{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 34px),rgba(0,0,0,.08));mask:linear-gradient(90deg,#000 calc(100% - 34px),rgba(0,0,0,.08))}
+.segw.fade-l{-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.08),#000 34px);mask:linear-gradient(90deg,rgba(0,0,0,.08),#000 34px)}
+.segw.fade-l.fade-r{-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.08),#000 34px,#000 calc(100% - 34px),rgba(0,0,0,.08));mask:linear-gradient(90deg,rgba(0,0,0,.08),#000 34px,#000 calc(100% - 34px),rgba(0,0,0,.08))}
+@media (max-width:420px){.tab2{padding:0 12px;font-size:14.5px}}
+.segw::-webkit-scrollbar{display:none}
+.seg2{position:relative;display:inline-flex;min-width:100%;padding:2px;border-radius:999px;vertical-align:top}
+.tab2{position:relative;z-index:1;flex:1 0 auto;min-height:44px;padding:0 15px;border:0;background:none;border-radius:999px;font-weight:650;font-size:15px;color:var(--ink);white-space:nowrap;cursor:pointer;transition:color .25s}
+.tab2.on{color:var(--accent-ink)}
+.lens{position:absolute;top:2px;bottom:2px;left:2px;width:0;border-radius:999px;background:var(--accent);box-shadow:inset 1px 1px 0 rgba(255,255,255,.45),inset 0 0 10px rgba(255,255,255,.18),0 4px 12px -2px color-mix(in srgb,var(--accent) 60%,transparent);transition:left .34s cubic-bezier(.3,1.35,.5,1),width .34s cubic-bezier(.3,1.35,.5,1)}
+.srch{flex:1;min-width:0;height:44px;border-radius:999px;padding:0 6px 0 14px;display:flex;align-items:center;gap:8px}
+.srch input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:16px;color:var(--ink);height:100%}
+.wrap{padding-block:6px calc(130px + env(safe-area-inset-bottom,0px))}
+.wrap.enter{animation:enter .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.wrap.enter-back{animation:enterb .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes enterb{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.big-title{font-size:clamp(28px,7.5vw,34px)!important;font-weight:800!important;letter-spacing:-.025em;line-height:1.1;margin:0}
+.page-title{font-size:clamp(28px,7.5vw,34px);font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:0}
+.subline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;color:var(--ink-2);margin-top:-8px}
+.dock{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:min(calc(100% - 28px),560px);display:flex;gap:10px;align-items:center}
+.play{flex:1;min-width:0;border:0;border-radius:999px;min-height:58px;font:inherit;font-size:17px;font-weight:700;color:var(--accent-ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;isolation:isolate;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 80%,#fff),color-mix(in srgb,var(--accent) 94%,transparent));-webkit-backdrop-filter:blur(10px) saturate(200%);backdrop-filter:blur(10px) saturate(200%);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.5),inset 0 0 14px rgba(255,255,255,.18),0 12px 28px -8px color-mix(in srgb,var(--accent) 70%,transparent);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .18s cubic-bezier(.3,1.4,.5,1)}
+.play .ic{fill:currentColor;stroke:none}
+.play small{font-weight:500;opacity:.8;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.play:disabled{opacity:.5;cursor:default}
+.fab{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;padding:0;transition:transform .18s cubic-bezier(.3,1.4,.5,1)}
+.fab .ic{width:26px;height:26px;transition:transform .25s}
+.fab.open .ic{transform:rotate(45deg)}
+.btn:active:not(:disabled),.card:active,.ib:active:not(:disabled),.tab2:active,.play:active:not(:disabled),.fab:active,.item-head:active{transform:scale(.96)}
+.btn,.card,.item-head{transition:transform .18s cubic-bezier(.3,1.4,.5,1),border-color .15s,background .15s}
+.menu{position:fixed;z-index:40;top:calc(env(safe-area-inset-top,0px) + 66px);right:max(14px,calc((100vw - 728px) / 2));width:min(304px,calc(100vw - 28px));max-height:calc(100dvh - 140px);overflow-y:auto;border-radius:24px;padding:7px;display:flex;flex-direction:column;animation:pop .26s cubic-bezier(.3,1.3,.5,1);transform-origin:top right}
+.menu.up{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);right:max(14px,calc((100vw - 560px) / 2));transform-origin:bottom right;width:220px}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.menu>button,.menu .mrow{font:inherit;font-size:15.5px;text-align:left;border:0;background:transparent;color:var(--ink);min-height:44px;padding:0 12px;border-radius:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%}
+.menu>button:hover{background:rgba(127,127,127,.16)}
+.menu>button>span:first-child{display:flex;align-items:center;gap:10px;min-width:0}
+.menu .ic{width:20px;height:20px;opacity:.85}
+.menu .sub{padding-left:42px;font-size:15px}
+.menu hr{border:0;border-top:1px solid rgba(127,127,127,.3);margin:4px 10px}
+.menu .danger{color:var(--danger)}
+.menu .mrow{cursor:default;padding-right:6px}
+.btn.sm{min-height:44px}
+.mseg{flex:0 0 auto}
+.menu .msync{padding:2px 12px 6px;font-size:13px}
+.mini{font-size:13px;color:var(--ink-2);font-weight:500;white-space:nowrap}
+.mseg{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:rgba(127,127,127,.16)}
+.mseg button{border:0;background:none;font:inherit;font-size:13px;font-weight:650;min-height:40px;min-width:44px;padding:0 11px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.mseg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.mseg b{display:inline-flex;align-items:center;padding:0 4px;font-size:13px}
+.scrim{position:fixed;inset:0;z-index:39;background:transparent}
+.card,.item,.zjazd,.meta-card,.trash,.sandbox-intro,.tx-box,.empty,details.help,.people>li,.prep,.auth-card{background:var(--card-bg);border-color:var(--card-edge);box-shadow:var(--card-shadow)}
+.card{border-radius:22px;padding:14px 16px;align-items:center}
+.card-meta{color:var(--ink-2);opacity:.55}
+.card-meta .ic{width:18px;height:18px}
+.card-sub{font-size:13.5px}
+.item{border-radius:18px}
+.item.is-open{border-color:var(--accent)}
+.item.k-divider{background:transparent;box-shadow:none;border-color:color-mix(in srgb,var(--ink-2) 40%,transparent)}
+.children .item{background:color-mix(in srgb,var(--card-bg) 70%,transparent)}
+.handle .ic{width:18px;height:18px;opacity:.5}
+.zjazd{border-radius:24px}
+.prep{border-left:0;border-radius:18px}
+.btn{border-radius:999px;border-color:var(--card-edge);background:var(--card-bg)}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn.danger-ghost{background:transparent;border-color:transparent}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.fld input,.fld textarea,.fld select,.search{border-radius:14px;background:var(--surface);border-color:var(--line)}
+.fld>span,.sec{letter-spacing:0;text-transform:none;font-size:13px}
+.sec{font-size:14px;color:var(--ink-2);margin-top:4px}
+.seg,.seg2+.x{border-radius:999px}
+.list-tools .seg{background:var(--surface-2);border-radius:999px;padding:3px}
+.list-tools .seg .btn{border-radius:999px;border-color:transparent;background:transparent}
+.list-tools .seg .btn.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg-b{border-radius:999px}
+.title-input{font-family:inherit;border-radius:8px}
+.sheet-bg{animation:fade .2s ease-out}
+@keyframes fade{from{opacity:0}}
+.sheet{border-radius:28px 28px 0 0;animation:up .34s cubic-bezier(.2,1,.4,1);background:var(--surface)}
+.sheet::before{content:"";display:block;align-self:center;width:38px;height:5px;border-radius:3px;background:var(--line);margin:-12px 0 -4px;flex:0 0 auto}
+@media (min-width:700px){.sheet{border-radius:28px}.sheet::before{display:none}}
+@keyframes up{from{transform:translateY(60%);opacity:.3}to{transform:none;opacity:1}}
+.sheet h2{font-family:inherit;letter-spacing:-.015em}
+#toast{border-radius:999px;bottom:calc(env(safe-area-inset-bottom,0px) + 88px);padding:10px 10px 10px 18px;animation:pop .26s cubic-bezier(.3,1.3,.5,1);z-index:60}
+#toast button{border-radius:999px}
+.zt-head h2,.zj-title,.sandbox-intro h2,.auth-card .brand{font-family:inherit;letter-spacing:-.02em}
+.sess-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sess{display:flex;align-items:stretch;gap:2px}
+.sess .card{flex:1;min-width:0}
+.sess.dragging{position:relative;z-index:3}
+.sess.dragging .card{box-shadow:0 10px 26px rgba(0,0,0,.08);border-color:var(--accent)}
+.more-link{align-self:flex-start}
+.auth{padding:calc(env(safe-area-inset-top,0px) + 24px) 16px calc(env(safe-area-inset-bottom,0px) + 24px)}
+.auth-card{border-radius:28px}
+.auth-warn{margin:0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--ink)!important;font-size:15px}
+.auth-err{margin:0;font-size:14px;color:var(--danger)!important}
+@media (hover:hover){.card:hover{border-color:color-mix(in srgb,var(--accent) 40%,transparent)}.ib:hover{filter:brightness(1.05)}}
+@media (min-width:900px){.wrap{padding-top:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+ <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.8v.3"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></symbol>
+ <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3"/></symbol>
+ <symbol id="i-grip" viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 11H5v10h14V11h-2"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+ <symbol id="i-dup" viewBox="0 0 24 24"><rect x="4" y="4" width="12" height="12" rx="2.5"/><path d="M8 20h10a2 2 0 0 0 2-2V8"/></symbol>
+ <symbol id="i-base" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7h18v4H3zM5 11v9h14v-9M10 15h4"/></symbol>
+ <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.3"/><path d="M3 19c.8-3 3.2-4.5 6-4.5s5.2 1.5 6 4.5"/><path d="M15.5 6.3a3.2 3.2 0 0 1 0 5.6M17.5 14.8c1.5.6 2.6 1.9 3.1 4"/></symbol>
+ <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+ <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+</svg>
+<div class="wall" aria-hidden="true"></div>
 
 <div id="app"></div>
 <div id="stage-root" hidden></div>
@@ -265,81 +431,81 @@ import * as F from './lib/firebase-12.19.0.js';
 import { FIREBASE_CONFIG } from './config.js';
 /* ---------- Widok sceniczny (samowystarczalny: używany też w pobranym pliku) ---------- */
 const STAGE_CSS = `
-.st{position:fixed;inset:0;z-index:100;background:#000;color:#fff;display:flex;flex-direction:column;font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);-webkit-user-select:none;user-select:none;touch-action:manipulation;color-scheme:dark}
+.st{position:fixed;inset:0;z-index:100;background:#000;color:#fff;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);-webkit-user-select:none;user-select:none;touch-action:manipulation;color-scheme:dark}
 .st *{box-sizing:border-box}
 .st-top{display:flex;align-items:center;gap:8px;padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}
 .st-count{display:inline-flex;align-items:center;gap:6px;padding:0 10px;font-size:17px;color:#e8eaf0;font-variant-numeric:tabular-nums}
-.st-burger{font-size:18px;color:#6aa8ff}
+.st-burger{font-size:18px;color:#5fbf93}
 .st-prevline{display:block;max-width:100%;background:none;border:0;padding:0 0 10px;margin:0;color:#7d8494;font:inherit;font-size:calc(var(--fs) * .55);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .st-plan{position:absolute;inset:0;z-index:5;background:#000;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .st-plan[hidden]{display:none}
 .st-plan-h{display:flex;align-items:baseline;gap:12px;padding:16px 20px 8px;font-size:22px}
 .st-plan-late{font-size:16px;color:#a8aebb}.st-plan-late.over{color:#ff8a7a}
 .st-plan-list{list-style:none;margin:0;padding:0 12px 12px;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.st-plan-blk{color:#6aa8ff;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:14px 8px 4px}
-.st-plan-it{width:100%;display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;text-align:left;min-height:52px;padding:8px;border:1px solid transparent;border-radius:12px;background:none;color:#fff;font:inherit;font-size:19px;cursor:pointer}
+.st-plan-blk{color:#5fbf93;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:14px 8px 4px}
+.st-plan-it{width:100%;display:grid;grid-template-columns:1fr;gap:10px;align-items:center;text-align:left;min-height:52px;padding:8px;border:1px solid transparent;border-radius:12px;background:none;color:#fff;font:inherit;font-size:19px;cursor:pointer}
 .st-plan-it.sub{padding-left:20px}
 .st-plan-it.div{color:#a8aebb;text-transform:uppercase;letter-spacing:.06em;font-size:15px}
 .st-plan-it.done{opacity:.45}
-.st-plan-it.now{border-color:#6aa8ff;background:#0d1a2e}
+.st-plan-it.now{border-color:#5fbf93;background:#0e2219}
 .st-plan-it small{display:block;color:#a8aebb;font-size:14px}
 .st-plan-t,.st-plan-m{color:#a8aebb;font-size:15px;font-variant-numeric:tabular-nums}
-.st-plan-back{margin:8px 12px 12px;min-height:64px;border-radius:14px;border:0;background:#6aa8ff;color:#06142b;font:inherit;font-size:20px;font-weight:700;cursor:pointer}
+.st-plan-back{margin:8px 12px 12px;min-height:64px;border-radius:14px;border:0;background:#5fbf93;color:#04140c;font:inherit;font-size:20px;font-weight:700;cursor:pointer}
 .st-clock{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 .st-wake{width:12px;height:12px;border-radius:50%;background:#555;border:0;padding:0;margin-left:4px}
-.st-wake.on{background:#3ecf8e}.st-wake.off{background:#f5b14c}
+.st-wake.on{background:#3ecf8e}.st-wake.off{background:#ff8a7a}
 .st-sp{flex:1}
-.st-btn{min-width:48px;height:48px;border-radius:12px;border:1px solid #2b2f38;background:#121419;color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.st-btn{min-width:48px;height:48px;border-radius:12px;border:1px solid #26302b;background:#101512;color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
 .st-exit{position:relative;overflow:hidden;padding:0 14px;font-size:16px}
-.st-exit::before{content:"";position:absolute;inset:0;background:rgba(245,177,76,.35);transform:scaleX(0);transform-origin:left;transition:transform .1s}
+.st-exit::before{content:"";position:absolute;inset:0;background:rgba(95,191,147,.35);transform:scaleX(0);transform-origin:left;transition:transform .1s}
 .st-exit.holding::before{transform:scaleX(1);transition:transform .7s linear}
 .st-exit span{position:relative}
-.st-prog{height:4px;background:#1c1f26;margin:0 12px;border-radius:2px;overflow:hidden}
-.st-prog i{display:block;height:100%;background:#6aa8ff;transition:width .2s}
+.st-prog{height:4px;background:#18201b;margin:0 12px;border-radius:2px;overflow:hidden}
+.st-prog i{display:block;height:100%;background:#5fbf93;transition:width .2s}
 .st-body{flex:1;overflow-y:auto;padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px));-webkit-overflow-scrolling:touch}
-.st-eyebrow{font-size:calc(var(--fs) * .6);letter-spacing:.06em;text-transform:uppercase;color:#6aa8ff;font-weight:700;margin-bottom:8px;line-height:1.25}
+.st-eyebrow{font-size:calc(var(--fs) * .6);letter-spacing:.06em;text-transform:uppercase;color:#5fbf93;font-weight:700;margin-bottom:8px;line-height:1.25}
 .st-title{font-size:calc(var(--fs) * 1.3);line-height:1.15;margin:0 0 16px;font-weight:700;overflow-wrap:anywhere}
 .st-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.st-chip{font-size:calc(var(--fs) * .62);padding:6px 12px;border-radius:999px;background:#1a1d24;color:#e8eaf0;font-variant-numeric:tabular-nums}
-.st-chip.lead{background:#6aa8ff;color:#06142b;font-weight:700}
+.st-chip{font-size:calc(var(--fs) * .62);padding:6px 12px;border-radius:999px;background:#18201b;color:#e8eaf0;font-variant-numeric:tabular-nums}
+.st-chip.lead{background:#5fbf93;color:#04140c;font-weight:700}
 .st-chip.over{background:#5a1d12;color:#ffd2c2}
 .st-say{font-size:var(--fs);line-height:1.38;white-space:pre-wrap;overflow-wrap:anywhere}
-.st-note{margin-top:24px;font-size:calc(var(--fs) * .75);line-height:1.35;color:#cfe2ff;border-left:4px solid #6aa8ff;padding:6px 0 6px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.st-note b{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#6aa8ff;margin-bottom:4px}
+.st-note{margin-top:24px;font-size:calc(var(--fs) * .75);line-height:1.35;color:#d2efe1;border-left:4px solid #5fbf93;padding:6px 0 6px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.st-note b{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#5fbf93;margin-bottom:4px}
 .st-empty{font-size:calc(var(--fs) * .7);color:#7d8494}
 .st-center{min-height:100%;display:flex;flex-direction:column;justify-content:center}
-.st-div .st-title{font-size:calc(var(--fs) * 1.6);color:#6aa8ff;text-transform:uppercase;letter-spacing:.04em}
+.st-div .st-title{font-size:calc(var(--fs) * 1.6);color:#5fbf93;text-transform:uppercase;letter-spacing:.04em}
 .st-sub{font-size:calc(var(--fs) * .65);color:#a8aebb;line-height:1.4}
 .st-nav{display:grid;grid-template-columns:1fr 2fr;gap:8px;padding:8px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px))}
-.st-prev,.st-next{min-height:80px;border-radius:16px;border:1px solid #2b2f38;background:#121419;color:#fff;font:inherit;font-weight:700;cursor:pointer;min-width:0}
+.st-prev,.st-next{min-height:80px;border-radius:16px;border:1px solid #26302b;background:#101512;color:#fff;font:inherit;font-weight:700;cursor:pointer;min-width:0}
 .st-prev{font-size:34px}
-.st-next{background:#6aa8ff;color:#06142b;border-color:#6aa8ff;text-align:left;padding:10px 16px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:20px}
+.st-next{background:#5fbf93;color:#04140c;border-color:#5fbf93;text-align:left;padding:10px 16px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:20px}
 .st-next small{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .st-next span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .st-prev:disabled,.st-next:disabled{opacity:.3;cursor:default}
 .st button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.st-msg{position:absolute;left:12px;right:12px;bottom:calc(110px + env(safe-area-inset-bottom,0px));background:#1a1d24;color:#fff;border:1px solid #2b2f38;border-radius:12px;padding:12px 14px;font-size:16px;text-align:center}
-.st-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 12px 8px;padding:4px;border-radius:14px;background:#121419}
+.st-msg{position:absolute;left:12px;right:12px;bottom:calc(110px + env(safe-area-inset-bottom,0px));background:#18201b;color:#fff;border:1px solid #26302b;border-radius:12px;padding:12px 14px;font-size:16px;text-align:center}
+.st-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 12px 8px;padding:4px;border-radius:14px;background:#101512}
 .st-modes button{min-height:48px;border:0;border-radius:10px;background:none;color:#a8aebb;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
-.st-modes button[aria-pressed="true"]{background:#6aa8ff;color:#06142b}
+.st-modes button[aria-pressed="true"]{background:#5fbf93;color:#04140c}
 .st-textmode .st-body{padding-bottom:45vh}
 .st-tx{font-size:calc(var(--fs) * .8);line-height:1.4}
 .st-tx-head{padding-bottom:8px}
 .st-tx-title{font-size:calc(var(--fs) * 1.05);margin:0 0 4px}
-.st-tx-blk{font-size:calc(var(--fs) * .6);letter-spacing:.06em;text-transform:uppercase;color:#6aa8ff;margin:28px 0 6px}
+.st-tx-blk{font-size:calc(var(--fs) * .6);letter-spacing:.06em;text-transform:uppercase;color:#5fbf93;margin:28px 0 6px}
 .st-tx-it{padding:10px 12px;margin:0 -12px;border-left:4px solid transparent;border-radius:6px;scroll-margin-top:16px;cursor:pointer}
 .st-tx-solo{margin-top:22px}
-.st-tx-solo .st-tx-name b{color:#6aa8ff;text-transform:uppercase;letter-spacing:.05em;font-size:.8em}
-.st-tx-it.now{border-left-color:#6aa8ff;background:#0d1a2e}
+.st-tx-solo .st-tx-name b{color:#5fbf93;text-transform:uppercase;letter-spacing:.05em;font-size:.8em}
+.st-tx-it.now{border-left-color:#5fbf93;background:#0e2219}
 .st-tx-it.done{opacity:.4}
 .st-tx-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .st-tx-name b{font-weight:700}
-.st-tx-lead{font-size:.7em;font-weight:700;padding:2px 10px;border-radius:999px;background:#6aa8ff;color:#06142b}
+.st-tx-lead{font-size:.7em;font-weight:700;padding:2px 10px;border-radius:999px;background:#5fbf93;color:#04140c}
 .st-tx-min{font-size:.7em;color:#a8aebb;font-variant-numeric:tabular-nums}
 .st-tx-meta{display:inline-flex;gap:10px;align-items:baseline;margin-left:10px}
 .st-tx-say{margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
-.st-tx-note{margin-top:4px;font-size:.85em;color:#9cc4ff;white-space:pre-wrap;overflow-wrap:anywhere}
-.st-tx-div{margin-top:28px;text-align:center;color:#6aa8ff;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.st-tx-note{margin-top:4px;font-size:.85em;color:#a9dcc3;white-space:pre-wrap;overflow-wrap:anywhere}
+.st-tx-div{margin-top:28px;text-align:center;color:#5fbf93;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .st-tx-end{margin-top:28px;padding:10px 0;color:#7d8494;text-align:center;scroll-margin-top:16px}
 .st-tx-head.now,.st-tx-end.now{opacity:1}
 @media (prefers-reduced-motion:reduce){.st-exit.holding::before,.st-prog i{transition:none}}
@@ -409,7 +575,7 @@ function mountStage(root, meeting, opts){
     if (s.t === 'start') {
       return '<div class="st-center"><div class="st-eyebrow">' + esc(meeting.initiativeName || '') + (meeting.date ? ' · ' + esc(meeting.date.split('-').reverse().join('.')) : '') + '</div>' +
         '<h1 class="st-title">' + esc(meeting.title || 'Spotkanie') + '</h1>' +
-        '<div class="st-sub">' + (slides.length - 2) + ' ' + (function(n){ var a = n % 10, b = n % 100; return n === 1 ? 'punkt' : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 'punkty' : 'punktów'; })(slides.length - 2) + (total ? ' · razem ' + total + ' min' : '') + (meeting.start ? ' · start ' + esc(meeting.start) : '') + '</div>' +
+        '<div class="st-sub">' + (slides.length - 2) + ' ' + (function(n){ var a = n % 10, b = n % 100; return n === 1 ? 'punkt' : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 'punkty' : 'punktów'; })(slides.length - 2) + '</div>' +
         (meeting.mc ? '<div class="st-sub">MC: ' + esc(meeting.mc) + '</div>' : '') +
         (opts.exported ? '<div class="st-sub" style="margin-top:16px">Kopia z ' + esc(opts.exported) + '. Zmiany wprowadzone później tu nie występują.</div>' : '') +
         '</div>';
@@ -417,9 +583,6 @@ function mountStage(root, meeting, opts){
     if (s.t === 'end') return '<div class="st-center"><h1 class="st-title">Koniec planu</h1><div class="st-sub">' + (opts.standalone ? 'To był ostatni punkt.' : 'Przytrzymaj „Wyjdź”, aby wrócić do edytora.') + '</div></div>';
     var chips = '';
     if (s.leader) chips += '<span class="st-chip lead">' + esc(s.leader) + '</span>';
-    if (s.minutes) chips += '<span class="st-chip">' + s.minutes + ' min</span>';
-    if (s.plan) chips += '<span class="st-chip">plan ' + esc(s.plan) + '</span>';
-    chips += '<span class="st-chip st-elapsed">0:00</span>';
     if (s.t === 'div') return '<div class="st-center st-div"><h1 class="st-title">' + esc(s.title) + '</h1><div class="st-chips">' + chips + '</div></div>';
     var pv = slides[idx - 1];
     return (pv && pv.t !== 'start' ? '<button type="button" class="st-prevline" aria-label="Wróć do poprzedniego punktu">było: ' + esc(titleOf(pv)) + '</button>' : '') + (s.eyebrow ? '<div class="st-eyebrow">' + esc(s.eyebrow) + '</div>' : '') +
@@ -432,11 +595,11 @@ function mountStage(root, meeting, opts){
   function textHtml(){
     var h = '<div class="st-tx">', lastBlock = null;
     slides.forEach(function(s, i){
-      if (s.t === 'start') { h += '<div class="st-tx-head" data-i="' + i + '"><div class="st-eyebrow">' + esc(meeting.initiativeName || '') + (meeting.date ? ' · ' + esc(meeting.date.split('-').reverse().join('.')) : '') + (meeting.start ? ' · start ' + esc(meeting.start) : '') + '</div><h1 class="st-tx-title">' + esc(meeting.title || 'Spotkanie') + '</h1>' + (meeting.mc ? '<div class="st-sub">MC: ' + esc(meeting.mc) + '</div>' : '') + (opts.exported ? '<div class="st-sub">Kopia z ' + esc(opts.exported) + '</div>' : '') + '</div>'; return; }
+      if (s.t === 'start') { h += '<div class="st-tx-head" data-i="' + i + '"><div class="st-eyebrow">' + esc(meeting.initiativeName || '') + (meeting.date ? ' · ' + esc(meeting.date.split('-').reverse().join('.')) : '') + '</div><h1 class="st-tx-title">' + esc(meeting.title || 'Spotkanie') + '</h1>' + (meeting.mc ? '<div class="st-sub">MC: ' + esc(meeting.mc) + '</div>' : '') + (opts.exported ? '<div class="st-sub">Kopia z ' + esc(opts.exported) + '</div>' : '') + '</div>'; return; }
       if (s.t === 'end') { h += '<div class="st-tx-end" data-i="' + i + '">Koniec planu</div>'; return; }
       if (s.blockId && s.blockId !== lastBlock) h += '<h2 class="st-tx-blk">' + esc(s.block || '') + '</h2>';
       lastBlock = s.blockId || s.id;
-      var meta = (s.leader ? '<span class="st-tx-lead">' + esc(s.leader) + '</span>' : '') + (s.minutes ? '<span class="st-tx-min">' + s.minutes + ' min</span>' : '');
+      var meta = (s.leader ? '<span class="st-tx-lead">' + esc(s.leader) + '</span>' : '');
       if (s.t === 'div') { h += '<div class="st-tx-it st-tx-div" data-i="' + i + '"><span>' + esc(s.title || '') + '</span>' + (meta ? '<span class="st-tx-meta">' + meta + '</span>' : '') + '</div>'; return; }
       h += '<div class="st-tx-it' + (s.blockId ? '' : ' st-tx-solo') + '" data-i="' + i + '"><div class="st-tx-name"><b>' + esc(s.title || 'Bez nazwy') + '</b>' + meta + '</div>' +
         (s.say ? '<div class="st-tx-say">' + esc(s.say) + '</div>' : '') + (s.note ? '<div class="st-tx-note">' + esc(s.note) + '</div>' : '') + '</div>';
@@ -483,13 +646,9 @@ function mountStage(root, meeting, opts){
       var clock = startMin != null && s.at != null && total ? toClock(startMin + s.at) : '';
       if (clock === lastClock) clock = ''; else lastClock = clock;
       h += '<li><button type="button" data-i="' + i + '" class="st-plan-it' + (s.blockId ? ' sub' : '') + (s.t === 'div' ? ' div' : '') + (i === idx ? ' now' : i < idx ? ' done' : '') + '">' +
-        '<span class="st-plan-t">' + esc(clock) + '</span><span class="st-plan-n">' + esc(titleOf(s)) + (s.leader ? '<small>' + esc(s.leader) + '</small>' : '') + '</span>' +
-        '<span class="st-plan-m">' + (s.minutes ? s.minutes + ' min' : '') + '</span></button></li>';
+        '<span class="st-plan-n">' + esc(titleOf(s)) + (s.leader ? '<small>' + esc(s.leader) + '</small>' : '') + '</span></button></li>';
     });
     planList.innerHTML = h;
-    var d = late(), lt = el.querySelector('.st-plan-late');
-    lt.textContent = d == null ? '' : d > 1 ? 'spóźnienie ' + d + ' min' : d < -1 ? 'przed czasem ' + (-d) + ' min' : 'zgodnie z planem';
-    lt.className = 'st-plan-late' + (d != null && d > 1 ? ' over' : '');
     planEl.hidden = false;
     var cur = planList.querySelector('.now'); if (cur) cur.scrollIntoView({ block: 'center' });
   }
@@ -505,12 +664,6 @@ function mountStage(root, meeting, opts){
   function update(){
     var now = new Date();
     clockEl.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-    var e = body.querySelector('.st-elapsed');
-    if (e) {
-      var ms = Date.now() - slideStart, s = slides[idx];
-      e.textContent = 'na punkcie ' + fmtDur(ms);
-      e.classList.toggle('over', !!(s.minutes && ms > s.minutes * 60000));
-    }
   }
   function setFs(v){ fs = Math.min(60, Math.max(20, v)); el.style.setProperty('--fs', fs + 'px'); try { localStorage.setItem('mc-stage-fs', String(fs)); } catch (e) {} }
   function msg(t){ var m = el.querySelector('.st-msg'); if (!m) { m = document.createElement('div'); m.className = 'st-msg'; m.setAttribute('role', 'status'); el.appendChild(m); } m.textContent = t; m.hidden = false; clearTimeout(msgT); msgT = setTimeout(function(){ m.hidden = true; }, 3500); }
@@ -600,10 +753,10 @@ function templateMlo(){ return [
   B('📣 Ogłoszenia końcowe', [P('O następnej młodzieżówce'), P('O puszce na wsparcie'), P('Inne ogłoszenia (zebrane od liderów)'), P('Zaproszenie do czasu relacji')]),
 ]; }
 function templateSum(){ return [
-  B('Wstęp', [P('Action group check')], {minutes:2}),
-  B('Gra', [], {minutes:10}),
-  B('Ogłoszenia', [], {minutes:10}),
-  B('Taniec', [], {minutes:5}),
+  B('Wstęp', [P('Action group check')]),
+  B('Gra', []),
+  B('Ogłoszenia', []),
+  B('Taniec', []),
   B('Zapowiedź nauczania', []),
 ]; }
 
@@ -647,7 +800,7 @@ function txHeadOut(it){
   const probe = txHead(t);
   if (probe.title !== t || probe.hidden) t = t.replace(/\s+[-–]\s+/g, ' — ').replace(TX_HID, '').replace(/,(\s*\d)/g, ';$1');
   if (/^[#*•~]|^[-–—_]/.test(t)) t = '​' + t;
-  const meta = [String(it.leader || '').trim(), hasMin(it.minutes) ? num(it.minutes) + ' min' : ''].filter(Boolean).join(', ');
+  const meta = String(it.leader || '').trim();
   return (it.hidden ? '(ukryte) ' : '') + t + (meta ? ' - ' + meta : '');
 }
 function txBody(it){
@@ -693,7 +846,8 @@ function textToItems(text, old){
   nflat.forEach((n, i) => { if (n._o) return; const o = flat[i]; if (o && !used.has(o) && grp(o) === grp(n)) { used.add(o); n._o = o; } });
   const build = n => {
     const o = n._o, it = o ? clone(o) : { id: rid() };
-    Object.assign(it, { kind: n.kind, title: n.title, leader: n.leader, minutes: n.minutes, say: n.say, note: n.note, hidden: n.hidden });
+    // Minut nie widać w tekście: wpisane zostają zapisane, a bez wpisu zostają dotychczasowe.
+    Object.assign(it, { kind: n.kind, title: n.title, leader: n.leader, minutes: n.minutes != null ? n.minutes : (o && hasMin(o.minutes) ? o.minutes : null), say: n.say, note: n.note, hidden: n.hidden });
     if (n.kind === 'point') delete it.children; else it.children = n.kind === 'block' ? n.children.map(build) : [];
     return it;
   };
@@ -720,8 +874,8 @@ function txHighlight(text){
   }).join('\n') + '\n';
 }
 function txSummary(m){
-  const bl = m.items.filter(b => b.kind === 'block').length, pt = m.items.reduce((a, b) => a + (b.children || []).length, 0), t = totalMin(m);
-  return `${bl} ${pl(bl, 'blok', 'bloki', 'bloków')} · ${pt} ${pl(pt, 'punkt', 'punkty', 'punktów')}${t ? ' · ' + t + ' min' : ''}`;
+  const bl = m.items.filter(b => b.kind === 'block').length, pt = m.items.reduce((a, b) => a + (b.children || []).length, 0);
+  return `${bl} ${pl(bl, 'blok', 'bloki', 'bloków')} · ${pt} ${pl(pt, 'punkt', 'punkty', 'punktów')}`;
 }
 const txTs = {};
 function applyText(mid, text, final){
@@ -738,16 +892,16 @@ function applyText(mid, text, final){
 }
 function textEditorHtml(m){
   return `<div class="tx-wrap">
-    <p class="tx-legend"><code># Blok</code> <code>Punkt - Imię, 5 min</code> <code>- do powiedzenia</code> <code>* dla Ciebie</code> <code>--- przerywnik ---</code></p>
-    <div class="tx-box"><pre class="tx-hl" id="tx-hl" aria-hidden="true">${txHighlight(itemsToText(m.items))}</pre><textarea id="m-text" class="tx" data-tx spellcheck="false" autocapitalize="sentences" aria-label="Plan jako tekst" placeholder="# 🏁 Rozpoczęcie&#10;Powitanie - Daniel, 2 min&#10;- Hej, witajcie!&#10;* mów wolniej">${esc(itemsToText(m.items))}</textarea></div>
+    <p class="tx-legend"><code># Blok</code> <code>Punkt - Imię</code> <code>- do powiedzenia</code> <code>* dla Ciebie</code> <code>--- przerywnik ---</code></p>
+    <div class="tx-box"><pre class="tx-hl" id="tx-hl" aria-hidden="true">${txHighlight(itemsToText(m.items))}</pre><textarea id="m-text" class="tx" data-tx spellcheck="false" autocapitalize="sentences" aria-label="Plan jako tekst" placeholder="# 🏁 Rozpoczęcie&#10;Powitanie - Daniel&#10;- Hej, witajcie!&#10;* mów wolniej">${esc(itemsToText(m.items))}</textarea></div>
     <p class="tx-sum"><span id="tx-sum">${txSummary(m)}</span><span>Zapisuje się samo. Bloki zobaczą to samo.</span></p>
   </div>`;
 }
 function cloneItems(items){ return clone(items).map(function re(it){ it.id = rid(); if (it.children) it.children = it.children.map(re); return it; }); }
 
 const S = {
-  mode: 'loading', loaded: false, meetings: {}, zjazdy: {}, games: {}, ann: {}, people: {}, view: 'home', tab: lsGet('mc-tab') || 'beloved', editMode: lsGet('mc-edit-mode') === 'text' ? 'text' : 'blocks', zjMode: lsGet('mc-zj-mode') === 'one' ? 'one' : 'split',
-  openId: null, expanded: new Set(), showPast: false, sheet: null, undo: [], sync: 'loading', needsRender: false, confirm: null,
+  mode: 'loading', loaded: false, meetings: {}, zjazdy: {}, games: {}, ann: {}, people: {}, view: 'home', tab: ['beloved', 'source', 'sum', 'sandbox'].includes(lsGet('mc-tab')) ? lsGet('mc-tab') : 'beloved', editMode: lsGet('mc-edit-mode') === 'text' ? 'text' : 'blocks', zjMode: lsGet('mc-zj-mode') === 'one' ? 'one' : 'split',
+  openId: null, page: null, pop: null, share: false, search: false, expanded: new Set(), showPast: false, sheet: null, undo: [], sync: 'loading', needsRender: false, confirm: null,
 };
 let FDB = null, AUTH = null, ME = null, IS_ADMIN = false, stopStage = null;
 const unsubs = [], hasPending = {};
@@ -900,12 +1054,13 @@ function render(){
   S.needsRender = false;
   if (S.view === 'stage') return;
   if (S.mode === 'setup') return;
-  if (S.mode === 'auth' || S.mode === 'denied') { $('#app').innerHTML = authHtml(); return; }
+  if (S.mode === 'auth' || S.mode === 'denied' || S.mode === 'neterr') { $('#app').innerHTML = authHtml(); return; }
   if (S.view === 'editor' && (!cur() || cur().deletedAt)) S.view = 'home';
   const keep = {}; document.querySelectorAll('#app .sheet [id]').forEach(el => { if ('value' in el && el.type !== 'checkbox') keep[el.id] = el.value; });
-  $('#app').innerHTML = (S.view === 'editor' ? editorHtml() : S.view === 'zjtext' && S.zjazdy[S.zid] ? zjTextHtml() : homeHtml()) + (S.sheet ? sheetHtml() : '');
+  $('#app').innerHTML = (S.view === 'editor' ? editorHtml() : S.view === 'zjtext' && S.zjazdy[S.zid] ? zjTextHtml() : homeHtml()) + (S.pop ? popHtml() : '') + (S.sheet ? sheetHtml() : '');
   for (const id in keep) { const el = document.getElementById(id); if (el && el.closest('.sheet') && !el.readOnly) el.value = keep[id]; }
   document.querySelectorAll('textarea').forEach(autosize);
+  afterRender();
 }
 function softRender(){
   const a = document.activeElement;
@@ -917,20 +1072,123 @@ document.addEventListener('change', e => { const t = e.target; if (t.dataset && 
 document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (S.needsRender && !(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) render(); }, 0));
 function autosize(t){ t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
 
+const I = (n, c) => `<svg class="ic${c ? ' ' + c : ''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const TABS = ['beloved', 'source', 'sum', 'sandbox'];
+const TAB_LABEL = { beloved: 'Beloved', source: 'Source Youth', sum: 'SUM', sandbox: '🧪 Piaskownica' };
+let lastKey = '', lastDepth = 0;
+function afterRender(){
+  const depth = S.view === 'editor' || S.view === 'zjtext' ? 2 : S.page ? 1 : 0;
+  const key = S.view + '|' + (S.page || '') + '|' + (S.openId || '') + '|' + (S.zid || '');
+  const w = document.querySelector('#app .wrap');
+  if (w && key !== lastKey && lastKey) w.classList.add(depth < lastDepth ? 'enter-back' : 'enter');
+  lastKey = key; lastDepth = depth;
+  const seg = document.querySelector('.seg2'), lens = seg && seg.querySelector('.lens'), on = seg && seg.querySelector('.tab2.on');
+  if (lens && on) {
+    if (S.lensFrom) { lens.style.transition = 'none'; lens.style.left = S.lensFrom[0] + 'px'; lens.style.width = S.lensFrom[1] + 'px'; void lens.offsetWidth; lens.style.transition = ''; }
+    lens.style.left = on.offsetLeft + 'px'; lens.style.width = on.offsetWidth + 'px'; S.lensFrom = null;
+    const sw = seg.parentElement;
+    if (sw) {
+      const edges = () => { S.segX = sw.scrollLeft; sw.classList.toggle('fade-r', sw.scrollLeft + sw.clientWidth < sw.scrollWidth - 2); sw.classList.toggle('fade-l', sw.scrollLeft > 2); };
+      sw.style.scrollBehavior = 'auto'; sw.scrollLeft = S.segX || 0; sw.style.scrollBehavior = '';
+      if (on.offsetLeft < sw.scrollLeft || on.offsetLeft + on.offsetWidth > sw.scrollLeft + sw.clientWidth) sw.scrollLeft = Math.max(0, on.offsetLeft - 8);
+      sw.addEventListener('scroll', edges, { passive: true }); edges();
+    }
+  }
+  const q = document.querySelector('.srch input'); if (q && S.focusSearch) { S.focusSearch = false; q.focus(); }
+}
+window.addEventListener('resize', () => { const seg = document.querySelector('.seg2'), lens = seg && seg.querySelector('.lens'), on = seg && seg.querySelector('.tab2.on'); if (lens && on) { lens.style.transition = 'none'; lens.style.left = on.offsetLeft + 'px'; lens.style.width = on.offsetWidth + 'px'; } });
+function nextMeeting(tab){
+  const ms = Object.values(S.meetings).filter(m => m.initiative === tab && !m.deletedAt);
+  if (!ms.length) return null;
+  if (tab === 'sandbox') return ms.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))[0];
+  const t = todayStr();
+  const up = ms.filter(m => !m.date || m.date >= t).sort((a, b) => (a.date || '9').localeCompare(b.date || '9') || (a.start || '').localeCompare(b.start || ''));
+  if (up.length) return up[0];
+  return ms.sort((a, b) => (b.date || '').localeCompare(a.date || ''))[0];
+}
+function stageChoices(tab){
+  const ms = Object.values(S.meetings).filter(m => m.initiative === tab && !m.deletedAt), t = todayStr();
+  const up = ms.filter(m => !m.date || m.date >= t).sort((a, b) => (a.date || '9').localeCompare(b.date || '9'));
+  const past = ms.filter(m => m.date && m.date < t).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+  return [...up, ...past];
+}
 function homeHtml(){
-  const tabs = `<nav class="tabs" role="tablist" aria-label="Inicjatywy">${['beloved','source','sum','base','sandbox'].map(k => `<button type="button" role="tab" aria-selected="${S.tab === k}" class="tab" data-act="tab" data-k="${k}">${k === 'base' ? 'Baza' : k === 'sandbox' ? '🧪<span class="sr"> Piaskownica</span>' : INIT[k].name}</button>`).join('')}</nav>`;
-  return `<header class="bar"><h1 class="brand">Pulpit MC</h1><span class="sp"></span>${syncHtml()}<button type="button" class="avatar help-b" data-act="help" aria-label="Instrukcja">?</button>${ME ? `<button type="button" class="avatar${Object.keys(S.requests || {}).length ? ' has-badge' : ''}" data-act="account" aria-label="Konto: ${esc(ME.email)}">${esc((ME.name || ME.email).trim().charAt(0).toUpperCase())}</button>` : ''}</header>
-  <main class="wrap">${tabs}${S.tab === 'base' ? baseHtml() : S.tab === 'sandbox' ? sandboxHtml() : S.tab === 'sum' ? sumHtml() : listHtml(INIT[S.tab] ? S.tab : 'beloved')}${homeTrashHtml()}
-    ${IS_ADMIN || S.mode === 'local' ? '<div class="foot-tools"><button type="button" class="btn ghost sm" data-act="backup">Kopia zapasowa wszystkich danych (JSON)</button></div>' : ''}
-  </main>`;
+  if (S.page) return pageHtml();
+  const tab = TABS.includes(S.tab) ? S.tab : 'beloved';
+  const badge = IS_ADMIN && Object.keys(S.requests || {}).length;
+  const nav = S.search
+    ? `<div class="srch gl">${I('search')}<input type="search" id="q-${tab}" data-q="${tab}" value="${esc(S.q || '')}" placeholder="Szukaj w: ${esc(TAB_LABEL[tab].replace('🧪 ', ''))}" aria-label="Szukaj w spotkaniach" enterkeyhint="search"></div><button type="button" class="ib gl" data-act="search-close" aria-label="Zamknij szukanie">${I('x')}</button>`
+    : `<div class="segw gl"><nav class="seg2" role="tablist" aria-label="Zakładki"><span class="lens" aria-hidden="true"></span>${TABS.map(k => `<button type="button" role="tab" aria-selected="${tab === k}" class="tab2${tab === k ? ' on' : ''}" data-act="tab" data-k="${k}">${TAB_LABEL[k]}</button>`).join('')}</nav></div>
+      <div class="pill gl"><button type="button" class="ib" data-act="search-open" aria-label="Szukaj">${I('search')}</button><button type="button" class="ib${badge ? ' has-badge' : ''}" data-act="pop" data-k="list" aria-label="Więcej" aria-expanded="${S.pop === 'list'}">${I('more')}</button></div>`;
+  let body;
+  if (S.search) {
+    const q = (S.q || '').trim();
+    body = `<h2 class="sec">${q ? 'Wyniki' : 'Szukaj w tytułach, imionach, notatkach i datach'}</h2><div class="cards" id="arch-results">${q ? archiveResults(tab) : ''}</div>`;
+  } else body = tab === 'sandbox' ? sandboxHtml() : tab === 'sum' ? sumHtml() : listHtml(tab);
+  const nx = nextMeeting(tab);
+  const canNew = tab === 'sum' ? canCreate('sum') : canCreate(tab);
+  const plus = canNew ? `<button type="button" class="fab gl" data-act="${tab === 'sum' ? 'new-zjazd' : 'new'}" data-k="${tab}" aria-label="${tab === 'sum' ? 'Nowy zjazd' : 'Nowe spotkanie'}">${I('plus')}</button>` : '';
+  return `<header class="topnav"><div class="topnav-in">${nav}</div></header>
+  <main class="wrap">${body}</main>
+  <div class="dock"><button type="button" class="play" data-act="scena" ${nx ? `data-mid="${nx.id}"` : 'disabled'} aria-label="Scena${nx ? ': ' + esc(nx.title || '') + '. Przytrzymaj, aby wybrać inne spotkanie' : ''}">${I('play')}<span>Scena</span>${nx ? `<small>· ${esc(nx.date ? fmtDate(nx.date) : (nx.title || ''))}</small>` : ''}</button>${plus}</div>`;
+}
+function pageHtml(){
+  const title = S.page === 'base' ? 'Baza' : S.page === 'archive' ? 'Archiwum' : 'Kosz';
+  let body = '';
+  if (S.page === 'base') body = baseHtml();
+  else if (S.page === 'trash') body = homeTrashHtml();
+  else {
+    const tab = TABS.includes(S.tab) ? S.tab : 'beloved';
+    const past = Object.values(S.meetings).filter(m => m.initiative === tab && !m.deletedAt && m.date && m.date < todayStr()).sort((a, b) => b.date.localeCompare(a.date));
+    body = `<p class="subline" style="margin:0">${esc(TAB_LABEL[tab])} · ${past.length} ${pl(past.length, 'spotkanie', 'spotkania', 'spotkań')}</p>` + (past.length ? `<div class="cards">${past.map(m => cardHtml(m)).join('')}</div>` : '<p class="empty">Tu trafiają spotkania po swojej dacie.</p>');
+  }
+  return `<header class="topnav"><div class="topnav-in"><button type="button" class="ib gl" data-act="page-back" aria-label="Wróć">${I('back')}</button><span class="sp"></span></div></header>
+  <main class="wrap"><h1 class="page-title">${title}</h1>${body}</main>`;
+}
+function popHtml(){
+  const m = cur();
+  if (S.pop === 'add') return `<div class="scrim" data-act="pop-close"></div><div class="menu up gl" role="menu"><button type="button" data-act="add-block"><span>${I('plus')}Blok</span></button><button type="button" data-act="add-divider"><span>${I('base')}Przerywnik</span></button></div>`;
+  if (S.pop === 'meet' && m) {
+    const can = canCreate(m.initiative);
+    return `<div class="scrim" data-act="pop-close"></div><div class="menu gl" role="menu">
+      <button type="button" data-act="share-toggle" aria-expanded="${S.share}"><span>${I('share')}Udostępnij</span>${I(S.share ? 'back' : 'next')}</button>
+      ${S.share ? `<button type="button" class="sub" data-act="stage-link">Wyślij link sceny</button><button type="button" class="sub" data-act="copy-stage-link">Kopiuj link sceny</button><button type="button" class="sub" data-act="download">Pobierz na telefon</button><button type="button" class="sub" data-act="download-txt">Pobierz jako tekst</button>` : ''}
+      ${can ? `<button type="button" data-act="duplicate"><span>${I('dup')}Duplikuj</span></button><button type="button" data-act="reuse" data-mid="${m.id}"><span>${I('copy')}Użyj jako bazy</span></button>` : ''}
+      <hr><button type="button" data-act="versions"><span>${I('clock')}Historia wersji</span><span class="mini">${(m.versions || []).length}</span></button>
+      <button type="button" data-act="trash-items"><span>${I('box')}Kosz elementów</span><span class="mini">${(m.trash || []).length}</span></button>
+      ${IS_ADMIN && m.initiative !== 'sandbox' ? `<button type="button" data-act="members" data-kind="meetings" data-oid="${m.id}"><span>${I('users')}Kto widzi</span><span class="mini">${(m.members || []).length}</span></button>` : ''}
+      <hr><button type="button" class="danger" data-act="del-meeting"><span>${I('trash')}Przenieś do kosza</span></button></div>`;
+  }
+  if (S.pop === 'list') {
+    let fs = 30; try { const v = Number(localStorage.getItem('mc-stage-fs')); if (v >= 20 && v <= 60) fs = v; } catch (e) {}
+    const th = lsGet('mc-theme') || 'auto';
+    const nTrash = Object.values(S.meetings).filter(x => x.deletedAt).length + Object.values(S.zjazdy).filter(x => x.deletedAt).length + Object.values(S.games).filter(x => x.deletedAt).length + Object.values(S.ann).filter(x => x.deletedAt).length;
+    const nReq = IS_ADMIN ? Object.keys(S.requests || {}).length : 0;
+    return `<div class="scrim" data-act="pop-close"></div><div class="menu gl" role="menu">
+      ${ME ? `<button type="button" data-act="account"><span>${I('person')}Profil</span><span class="mini">${nReq ? 'prośby: ' + nReq : esc((ME.name || ME.email).split(' ')[0])}</span></button>` : ''}
+      <button type="button" data-act="help"><span>${I('q')}Pomoc</span></button>
+      <div class="msync">${syncHtml()}</div>
+      <hr>
+      <div class="mrow"><span>Tekst sceny</span><span class="mseg"><button type="button" data-act="fs" data-d="-2" aria-label="Mniejszy tekst sceny">A−</button><b>${fs}</b><button type="button" data-act="fs" data-d="2" aria-label="Większy tekst sceny">A+</button></span></div>
+      <div class="mrow"><span>Wygląd</span><span class="mseg">${[['auto', 'Auto'], ['light', 'Jasny'], ['dark', 'Ciemny']].map(([k, v]) => `<button type="button" data-act="theme" data-v="${k}" aria-pressed="${th === k}">${v}</button>`).join('')}</span></div>
+      ${IS_ADMIN || S.mode === 'local' ? `<button type="button" data-act="backup"><span>${I('save')}Kopia zapasowa (JSON)</span></button>` : ''}
+      <hr>
+      <button type="button" data-act="page" data-k="base"><span>${I('base')}Baza gier i ogłoszeń</span></button>
+      <button type="button" data-act="page" data-k="archive"><span>${I('clock')}Archiwum</span></button>
+      <button type="button" data-act="page" data-k="trash"><span>${I('trash')}Kosz</span><span class="mini">${nTrash || ''}</span></button></div>`;
+  }
+  return '';
+}
+function applyTheme(v){
+  if (v === 'light' || v === 'dark') document.documentElement.setAttribute('data-theme', v); else document.documentElement.removeAttribute('data-theme');
 }
 function cardHtml(m, snip){
-  const blocks = (m.items || []).filter(b => !b.hidden && b.kind !== 'divider').length, t = totalMin(m);
+  const blocks = (m.items || []).filter(b => !b.hidden && b.kind !== 'divider').length;
   return `<button type="button" class="card" data-act="open" data-mid="${m.id}">
-    <span class="card-date">${fmtDate(m.date)}${m.start ? ' · ' + esc(m.start) : ''}</span>
-    <span class="card-meta">${blocks} ${pl(blocks, 'blok', 'bloki', 'bloków')}${t ? '<br>' + t + ' min' : ''}</span>
+    <span class="card-date">${fmtDate(m.date)}</span>
+    <span class="card-meta">${I('next')}</span>
     <span class="card-title">${esc(m.title || 'Bez nazwy')}</span>
-    ${m.mc ? `<span class="card-sub">MC: ${esc(m.mc)}</span>` : ''}
+    <span class="card-sub">${[blocks + ' ' + pl(blocks, 'blok', 'bloki', 'bloków'), m.mc ? 'MC: ' + esc(m.mc) : ''].filter(Boolean).join(' · ')}</span>
     ${m.initiative === 'sandbox' && m.author ? `<span class="card-sub">Zaczął(a): ${esc(m.author)}</span>` : ''}
     ${snip ? `<span class="card-snip">${snip}</span>` : ''}
   </button>`;
@@ -941,10 +1199,10 @@ function listHtml(init){
   const up = ms.filter(m => !m.date || m.date >= t).sort((a, b) => (a.date || '9').localeCompare(b.date || '9') || (a.start || '').localeCompare(b.start || ''));
   const past = ms.filter(m => m.date && m.date < t).sort((a, b) => b.date.localeCompare(a.date));
   const loading = S.mode === 'loading' || (S.mode === 'db' && !S.loaded && !ms.length);
-  return `${canCreate(init) ? `<button type="button" class="btn primary big" data-act="new" data-k="${init}">+ Nowe spotkanie ${INIT[init].name}</button>` : NO_CREATE}
+  return `${canCreate(init) ? '' : NO_CREATE}
     <h2 class="sec">Nadchodzące</h2>
-    ${up.length ? `<div class="cards">${up.map(cardHtml).join('')}</div>` : `<p class="empty">${loading ? 'Wczytuję spotkania…' : 'Brak zaplanowanych spotkań. Utwórz pierwsze z szablonu MC i uzupełnij notatki.'}</p>`}
-    ${ms.length ? archiveHtml(init) : ''}`;
+    ${up.length ? `<div class="cards">${up.map(m => cardHtml(m)).join('')}</div>` : `<p class="empty">${loading ? 'Wczytuję spotkania…' : canCreate(init) ? 'Brak zaplanowanych spotkań. Dotknij + na dole, żeby utworzyć nowe z szablonu MC.' : 'Brak zaplanowanych spotkań.'}</p>`}
+    ${past.length ? `<button type="button" class="btn ghost more-link" data-act="page" data-k="archive">Archiwum (${past.length}) ${I('next')}</button>` : ''}`;
 }
 /* ---------- Piaskownica: wspólne ćwiczenia i samouczek ---------- */
 function isMineSandbox(m){ return m.initiative === 'sandbox' && (!ME || (m.members || []).includes(ME.email)); }
@@ -961,41 +1219,41 @@ function sandboxHtml(){
       ${mine.length ? `<div class="row"><button type="button" class="btn sm danger-ghost" data-act="sandbox-clear">${S.confirm === 'sandbox' ? 'Na pewno? Do kosza' : 'Usuń moje ćwiczenia (' + mine.length + ')'}</button></div>` : ''}` : '<p class="empty">Jeszcze nic tu nie ma. Zacznij od przykładowego spotkania.</p>'}
     <h2 class="sec">Spróbuj po kolei</h2>
     <ol class="tasks">
-      ${step('Otwórz przykładowe spotkanie', 'Dotknij punktu, żeby zobaczyć pola: kto prowadzi, czas, „Do powiedzenia” i „Uwaga dla MC”.')}
-      ${step('Zmień kolejność', 'Przeciągnij punkt za ⠿ albo użyj „↑ Wyżej” i „↓ Niżej”.')}
-      ${step('Usuń i cofnij', 'Usuń punkt, a potem dotknij „Cofnij” na górze albo w dymku na dole.')}
+      ${step('Otwórz przykładowe spotkanie', 'Dotknij punktu, żeby zobaczyć pola: kto prowadzi, „Do powiedzenia” i „Uwaga dla MC”.')}
+      ${step('Zmień kolejność', 'Przeciągnij punkt za ≡ po lewej.')}
+      ${step('Usuń i cofnij', 'Usuń punkt, a potem dotknij strzałki ↶ na górze albo „Cofnij” w dymku na dole.')}
       ${step('Ukryj punkt', '„Ukryj” zostawia punkt w planie, ale nie pokazuje go na scenie.')}
       ${step('Wstaw grę', 'Otwórz punkt „Gra” i dotknij „🎳 Wstaw grę”. Spróbuj „🎲 Losuj”.')}
-      ${step('Sprawdź luki', '„Pokaż luki” wskaże punkty bez prowadzącego albo bez notatki.')}
       ${step('Poprowadź ze sceny', 'Dotknij „Scena”. Przejdź „Dalej”, otwórz ☰ z całym planem, zmień tekst A+ i wyjdź, przytrzymując „Wyjdź”.')}
-      ${step('Wyślij link sceny', 'Na dole spotkania „Wyślij link sceny”. Otwórz go w innej przeglądarce.')}
+      ${step('Wyślij link sceny', 'W spotkaniu ⋯ → Udostępnij → „Wyślij link sceny”. Otwórz go w innej przeglądarce.')}
     </ol>
     <h2 class="sec">Gdzie co jest?</h2>
     <ul class="map">
       <li><b>Beloved, Source Youth, SUM</b><span>prawdziwe spotkania. Na SUM najpierw zjazd, w nim sesje.</span></li>
-      <li><b>Baza</b><span>gry${canAnn() ? ' i ogłoszenia' : ''}, wspólne dla zespołu.</span></li>
       <li><b>🧪</b><span>ta piaskownica, wspólna dla wszystkich.</span></li>
-      <li><b>?</b><span>instrukcja w pigułce.</span></li>
-      <li><b>Kółko z literą</b><span>konto i wylogowanie${IS_ADMIN ? ', osoby z dostępem, prośby i kopia zapasowa' : ''}.</span></li>
-      <li><b>Kosz</b><span>na dole strony głównej: usunięte spotkania leżą tam 30 dni.</span></li>
+      <li><b>⋯ na górze</b><span>Profil${IS_ADMIN ? ' (osoby z dostępem, prośby)' : ''}, Pomoc, tekst sceny, wygląd, Baza gier${canAnn() ? ' i ogłoszeń' : ''}, Archiwum i Kosz (usunięte leżą tam 30 dni).</span></li>
+      <li><b>Lupa</b><span>szuka w zakładce, też w archiwum.</span></li>
     </ul>`;
 }
 function sandboxDemo(){
   const items = [
-    B('🏁 Rozpoczęcie', [P('Powitanie', { leader: 'MC', minutes: 2, say: 'Hej, witajcie na spotkaniu! Super, że jesteście.', note: 'Uśmiech, spokojnie, mów wolniej niż myślisz.' }), P('Interakcja', { minutes: 3, say: 'Przybijcie piątkę z osobą obok i powiedzcie, co dziś było najlepsze.' }), P('Ogłoszenia wstępne', { minutes: 2 })]),
-    B('🎳 Gra', [P('Zaproszenie do czasu gier', { say: 'Nie każdy musi grać, ale zachęcamy!' }), P('Gra', { minutes: 10, note: 'Wstaw tu grę z bazy przyciskiem „🎳 Wstaw grę”.' })]),
-    B('📖 Zapowiedź Słowa', [P('Uhonorowanie mówcy', { minutes: 2, say: 'Zaprośmy naszego mówcę, mocne brawa!' }), P('Modlitwa', { minutes: 1 })]),
-    D('Słowo / grupki', { minutes: 40 }),
-    B('📣 Ogłoszenia końcowe', [P('O następnym spotkaniu', { minutes: 2, say: 'Widzimy się za tydzień o tej samej porze.' }), P('Punkt do ukrycia', { hidden: true, note: 'Ten punkt jest ukryty, więc nie pojawi się na scenie.' })], { leader: 'MC' }),
+    B('🏁 Rozpoczęcie', [P('Powitanie', { leader: 'MC', say: 'Hej, witajcie na spotkaniu! Super, że jesteście.', note: 'Uśmiech, spokojnie, mów wolniej niż myślisz.' }), P('Interakcja', { say: 'Przybijcie piątkę z osobą obok i powiedzcie, co dziś było najlepsze.' }), P('Ogłoszenia wstępne', {})]),
+    B('🎳 Gra', [P('Zaproszenie do czasu gier', { say: 'Nie każdy musi grać, ale zachęcamy!' }), P('Gra', { note: 'Wstaw tu grę z bazy przyciskiem „🎳 Wstaw grę”.' })]),
+    B('📖 Zapowiedź Słowa', [P('Uhonorowanie mówcy', { say: 'Zaprośmy naszego mówcę, mocne brawa!' }), P('Modlitwa', {})]),
+    D('Słowo / grupki', {}),
+    B('📣 Ogłoszenia końcowe', [P('O następnym spotkaniu', { say: 'Widzimy się za tydzień o tej samej porze.' }), P('Punkt do ukrycia', { hidden: true, note: 'Ten punkt jest ukryty, więc nie pojawi się na scenie.' })], { leader: 'MC' }),
   ];
-  const m = { id: rid(), initiative: 'sandbox', zjazdId: null, title: 'Przykładowe spotkanie', date: todayStr(), start: '19:00', mc: '', items,
+  const m = { id: rid(), initiative: 'sandbox', zjazdId: null, title: 'Przykładowe spotkanie', date: todayStr(), start: '', mc: '', items,
     trash: [], versions: [], members: newMembers(null), author: myFirstName(), createdAt: Date.now(), deletedAt: null };
   S.meetings[m.id] = m; persist('meetings', m.id); openMeeting(m.id);
   toast('Utworzono przykładowe spotkanie. Możesz tu wszystko zmieniać.');
 }
 function sessionsOf(zid){
-  return Object.values(S.meetings).filter(m => m.initiative === 'sum' && m.zjazdId === zid && !m.deletedAt)
+  // Kolejność: pole pos (przeciąganie w zjeździe), a bez niego jak dawniej: data, godzina, kolejność dodania.
+  const base = Object.values(S.meetings).filter(m => m.initiative === 'sum' && m.zjazdId === zid && !m.deletedAt)
     .sort((a, b) => (a.date || '9').localeCompare(b.date || '9') || (a.start || '99').localeCompare(b.start || '99') || (a.createdAt || 0) - (b.createdAt || 0));
+  const key = (m, i) => typeof m.pos === 'number' ? m.pos : i;
+  return base.map((m, i) => [m, key(m, i), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).map(x => x[0]);
 }
 const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
 function snippet(text, q){
@@ -1019,7 +1277,7 @@ function searchMeeting(m, q){
   return null;
 }
 function archItem(m, snip){
-  return `<div class="arch-item">${cardHtml(m, snip)}${canCreate(m.initiative) ? `<button type="button" class="btn sm" data-act="reuse" data-mid="${m.id}">Użyj jako bazy</button>` : ''}</div>`;
+  return cardHtml(m, snip);
 }
 function archiveResults(init){
   const q = norm((S.q || '').trim());
@@ -1041,9 +1299,8 @@ function archiveHtml(init){
 }
 function sumHtml(){
   const zs = Object.values(S.zjazdy).filter(z => !z.deletedAt).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  return `${canCreate('sum') ? '<button type="button" class="btn primary big" data-act="new-zjazd">+ Nowy zjazd SUM</button>' : NO_CREATE}
-    ${Object.values(S.meetings).some(m => m.initiative === 'sum' && !m.deletedAt) ? archiveHtml('sum') : ''}
-    ${zs.length ? zs.map(zjazdHtml).join('') : `<p class="empty">${S.mode === 'db' && !S.loaded ? 'Wczytuję zjazdy…' : 'SUM ma 5 zjazdów w roku, a każdy około 7 sesji. Dodaj zjazd, potem jego sesje i przypisz MC do każdej.'}</p>`}`;
+  return `${canCreate('sum') ? '' : NO_CREATE}
+    ${zs.length ? zs.map(zjazdHtml).join('') : `<p class="empty">${S.mode === 'db' && !S.loaded ? 'Wczytuję zjazdy…' : 'SUM ma 5 zjazdów w roku, a każdy około 7 sesji. Dotknij + na dole, żeby dodać zjazd, potem jego sesje i MC do każdej.'}</p>`}`;
 }
 function zjazdHtml(z){
   const ss = sessionsOf(z.id), open = S.expanded.has(z.id);
@@ -1055,7 +1312,7 @@ function zjazdHtml(z){
       <label class="fld"><span>Daty</span><input id="z-${z.id}-dates" data-zf="dates" value="${esc(z.dates)}" placeholder="np. 14-16.11"></label>
       <label class="fld"><span>Zespół MC (imiona po przecinku)</span><input id="z-${z.id}-team" data-zf="team" value="${esc(z.team)}"></label>
       <div class="row">${IS_ADMIN ? `<button type="button" class="btn sm" data-act="members" data-kind="zjazdy" data-oid="${z.id}">Kto widzi (${(z.members || []).length})</button>` : ''}<button type="button" class="btn sm danger-ghost" data-act="del-zjazd">Przenieś zjazd do kosza</button></div>` : ''}
-    ${ss.length ? `<div class="cards">${ss.map(cardHtml).join('')}</div>` : '<p class="empty">Brak sesji w tym zjeździe.</p>'}
+    ${ss.length ? `<ol class="sess-list">${ss.map(m => `<li class="sess" data-sid="${m.id}"><span class="handle s-handle" title="Przeciągnij, aby zmienić kolejność sesji">${I('grip')}</span>${cardHtml(m)}</li>`).join('')}</ol>` : '<p class="empty">Brak sesji w tym zjeździe.</p>'}
     <div class="row">${ss.length ? `<button type="button" class="btn" data-act="zj-text" data-zid="${z.id}">📄 Cały zjazd jako tekst</button>` : ''}${canCreate('sum') ? '<button type="button" class="btn" data-act="new" data-k="sum">+ Sesja</button>' : ''}</div>
   </section>`;
 }
@@ -1063,16 +1320,16 @@ function homeTrashHtml(){
   const ms = Object.values(S.meetings).filter(m => m.deletedAt);
   const zs = Object.values(S.zjazdy).filter(z => z.deletedAt);
   const gs = Object.values(S.games).filter(g => g.deletedAt), as = Object.values(S.ann).filter(a => a.deletedAt);
-  if (!ms.length && !zs.length && !gs.length && !as.length) return '';
+  if (!ms.length && !zs.length && !gs.length && !as.length) return '<p class="empty">Kosz jest pusty.</p>';
   const row = (kind, o, label) => `<li data-kind="${kind}" data-oid="${o.id}"><div>${esc(label)}<small>usunięto ${fmtStamp(o.deletedAt)}, zniknie po 30 dniach</small></div>
     <div class="row"><button type="button" class="btn sm" data-act="restore">Przywróć</button>
     ${(kind === 'games' || kind === 'ann') && !IS_ADMIN && S.mode !== 'local' ? '' : `<button type="button" class="btn sm danger-ghost" data-act="purge">${S.confirm === o.id ? 'Na pewno? Usuń' : 'Usuń na zawsze'}</button>`}</div></li>`;
-  return `<details class="trash"${S.confirm ? ' open' : ''}><summary>Kosz (${ms.length + zs.length + gs.length + as.length})</summary><ul class="trash-list">
+  return `<p class="subline" style="margin:0">Usunięte rzeczy leżą tu 30 dni.</p><div class="trash"><ul class="trash-list" style="padding-top:var(--s2)">
     ${gs.map(g => row('games', g, 'Gra: ' + (g.title || 'Bez nazwy'))).join('')}
     ${as.map(a => row('ann', a, 'Ogłoszenie: ' + (a.title || 'Bez nazwy'))).join('')}
     ${zs.map(z => row('zjazdy', z, 'Zjazd: ' + (z.title || 'Zjazd'))).join('')}
     ${ms.map(m => row('meetings', m, INIT[m.initiative].name + ': ' + (m.title || 'Bez nazwy') + (m.date ? ' (' + shortDate(m.date) + ')' : ''))).join('')}
-  </ul></details>`;
+  </ul></div>`;
 }
 
 function prepHtml(m, bound){
@@ -1083,7 +1340,7 @@ function prepHtml(m, bound){
     <label class="fld"><span>Notatka ${m.initiative === 'sum' ? 'przed sesją' : 'przed spotkaniem'}</span><textarea ${bound ? `id="zp-${m.id}" data-pm="${m.id}"` : 'id="m-prep" data-mf="prep"'} rows="3" placeholder="Co ustalić i przygotować przed wejściem na scenę. Tego nie ma na scenie ani w linku sceny.">${esc(v)}</textarea></label>
   </details>`;
 }
-function zjSessHead(m){ return '== ' + [m.title || 'Sesja', fmtDate(m.date), m.start, m.mc ? 'MC: ' + m.mc : ''].filter(Boolean).join(' · ') + ' =='; }
+function zjSessHead(m){ return '== ' + [m.title || 'Sesja', fmtDate(m.date), m.mc ? 'MC: ' + m.mc : ''].filter(Boolean).join(' · ') + ' =='; }
 function zjAllText(zid){
   const z = S.zjazdy[zid], ss = sessionsOf(zid);
   const head = [z ? z.title : 'Zjazd', z && z.dates && !(z.title || '').replace(/[–—]/g, '-').includes(z.dates.replace(/[–—]/g, '-')) ? z.dates : ''].filter(Boolean).join(' · ');
@@ -1119,64 +1376,46 @@ function applyZjText(zid, text, final){
 function zjTextHtml(){
   const z = S.zjazdy[S.zid], ss = sessionsOf(S.zid), one = S.zjMode === 'one';
   const sess = m => `<section class="zt-sess" id="zt-${m.id}">
-      <div class="zt-head"><div><h2>${esc(m.title || 'Sesja')}</h2><p>${esc([fmtDate(m.date), m.start, m.mc ? 'MC: ' + m.mc : 'MC: brak'].filter(Boolean).join(' · '))}</p></div>
+      <div class="zt-head"><div><h2>${esc(m.title || 'Sesja')}</h2><p>${esc([fmtDate(m.date), m.mc ? 'MC: ' + m.mc : 'MC: brak'].filter(Boolean).join(' · '))}</p></div>
         <button type="button" class="btn sm" data-act="open" data-mid="${m.id}">Otwórz</button></div>
       ${prepHtml(m, true)}
       <div class="tx-box"><pre class="tx-hl" aria-hidden="true">${txHighlight(itemsToText(m.items))}</pre><textarea class="tx tx-z" data-tx="${m.id}" spellcheck="false" autocapitalize="sentences" aria-label="Plan: ${esc(m.title || 'sesja')}">${esc(itemsToText(m.items))}</textarea></div>
     </section>`;
-  return `<header class="bar">
-    <button type="button" class="btn ghost" data-act="home">‹ Spotkania</button><span class="sp"></span>
-  </header>
+  return `<header class="topnav"><div class="topnav-in"><button type="button" class="ib gl" data-act="home" aria-label="Wróć">${I('back')}</button><span class="sp"></span></div></header>
   <main class="wrap">
     <section class="meta-card">
       <div class="eyebrow"><span>SUM · cały zjazd jako tekst</span>${syncHtml()}</div>
       <h1 class="title-input" style="margin:0">${esc(z ? z.title : 'Zjazd')}</h1>
       ${ss.length > 1 && !one ? `<nav class="zt-jump" aria-label="Sesje">${ss.map(m => `<a href="#zt-${m.id}" data-act="zt-jump" data-mid="${m.id}">${esc(m.title || 'Sesja')}</a>`).join('')}</nav>` : ''}
       <div class="zt-tools"><div class="seg" role="group" aria-label="Widok zjazdu"><button type="button" class="btn sm${one ? '' : ' on'}" data-act="zj-mode" data-v="split" aria-pressed="${!one}">Sesje osobno</button><button type="button" class="btn sm${one ? ' on' : ''}" data-act="zj-mode" data-v="one" aria-pressed="${one}">Jeden tekst</button></div><span class="sp" style="flex:1"></span><button type="button" class="btn sm" data-act="zj-copy">📋 Kopiuj całość</button></div>
-      <p class="tx-legend"><code># Blok</code> <code>Punkt - Imię, 5 min</code> <code>- do powiedzenia</code> <code>* dla Ciebie</code> <code>--- przerywnik ---</code>${one ? ' <code>== sesja ==</code> <code>&gt; przed sesją</code>' : ''}</p>
+      <p class="tx-legend"><code># Blok</code> <code>Punkt - Imię</code> <code>- do powiedzenia</code> <code>* dla Ciebie</code> <code>--- przerywnik ---</code>${one ? ' <code>== sesja ==</code> <code>&gt; przed sesją</code>' : ''}</p>
     </section>
     ${!ss.length ? '<p class="empty">Ten zjazd nie ma jeszcze sesji.</p>' : one ? `<p class="zt-warn" id="zt-warn" hidden></p>
     <div class="tx-box"><pre class="tx-hl" aria-hidden="true">${zjHighlight(zjAllText(S.zid))}</pre><textarea class="tx tx-z" data-zt="${S.zid}" spellcheck="false" autocapitalize="sentences" aria-label="Cały zjazd jako jeden tekst">${esc(zjAllText(S.zid))}</textarea></div>
-    <p class="tx-sum"><span>Linie „== … ==” to nagłówki sesji: nie usuwaj ich, a nazwę, godzinę i MC zmieniasz w sesji. Linie „&gt;” to notatka „Przed sesją”.</span></p>` : ss.map(sess).join('')}
+    <p class="tx-sum"><span>Linie „== … ==” to nagłówki sesji: nie usuwaj ich, a nazwę, datę i MC zmieniasz w sesji. Linie „&gt;” to notatka „Przed sesją”.</span></p>` : ss.map(sess).join('')}
     <p class="tx-sum"><span></span><span>Zapisuje się samo. Każda sesja ma też swój widok bloków.</span></p>
   </main>`;
 }
 function editorHtml(){
-  const m = cur(), zj = m.zjazdId && S.zjazdy[m.zjazdId];
-  return `<header class="bar">
-    <button type="button" class="btn ghost" data-act="home">‹ Spotkania</button><span class="sp"></span>
-    <button type="button" class="btn ghost" data-act="undo" ${S.undo.some(u => u.id === m.id) ? '' : 'disabled'}>Cofnij</button>
-    <button type="button" class="btn primary" data-act="stage">Scena</button>
-  </header>
+  const m = cur(), zj = m.zjazdId && S.zjazdy[m.zjazdId], text = S.editMode === 'text';
+  return `<header class="topnav"><div class="topnav-in">
+    <button type="button" class="ib gl" data-act="home" aria-label="Wróć do listy">${I('back')}</button><span class="sp"></span>
+    <div class="pill gl"><button type="button" class="ib" data-act="undo" aria-label="Cofnij" ${S.undo.some(u => u.id === m.id) ? '' : 'disabled'}>${I('undo')}</button><button type="button" class="ib" data-act="pop" data-k="meet" aria-label="Więcej" aria-expanded="${S.pop === 'meet'}">${I('more')}</button></div>
+  </div></header>
   <main class="wrap">
-    <section class="meta-card">
-      <div class="eyebrow"><span>${INIT[m.initiative].name}${zj ? ' · ' + esc(zj.title) : ''}</span>${syncHtml()}</div>
-      ${m.initiative === 'sandbox' ? `<div class="banner"><span>🧪 Ćwiczenie we wspólnej piaskownicy${m.author ? ' · zaczął(a): ' + esc(m.author) : ''}. Widzą je wszyscy z dostępem i każdy może je zmieniać.</span></div>` : ''}
-      ${m.date && m.date < todayStr() && m.initiative !== 'sandbox' ? `<div class="banner"><span>Spotkanie z archiwum (${fmtDate(m.date)}).</span>${canCreate(m.initiative) ? `<button type="button" class="btn sm" data-act="reuse" data-mid="${m.id}">Użyj jako bazy nowego</button>` : ''}</div>` : ''}
-      <input class="title-input" id="m-title" data-mf="title" value="${esc(m.title)}" aria-label="Nazwa spotkania" placeholder="Nazwa spotkania">
-      <div class="meta-row">
-        <label class="fld"><span>Data</span><input type="date" id="m-date" data-mf="date" value="${esc(m.date)}"></label>
-        <label class="fld"><span>Start</span><input type="time" id="m-start" data-mf="start" value="${esc(m.start || '')}"></label>
-        <div class="fld total"><span>Razem</span><b id="m-total">${totalMin(m)} min</b></div>
-      </div>
+    <input class="title-input big-title" id="m-title" data-mf="title" value="${esc(m.title)}" aria-label="Nazwa spotkania" placeholder="Nazwa spotkania">
+    <div class="subline"><span>${INIT[m.initiative].name}${zj ? ' · ' + esc(zj.title) : ''}</span>${syncHtml()}</div>
+    ${m.initiative === 'sandbox' ? `<div class="banner"><span>🧪 Ćwiczenie we wspólnej piaskownicy${m.author ? ' · zaczął(a): ' + esc(m.author) : ''}. Widzą je wszyscy z dostępem i każdy może je zmieniać.</span></div>` : ''}
+    ${m.date && m.date < todayStr() && m.initiative !== 'sandbox' ? `<div class="banner"><span>Spotkanie z archiwum (${fmtDate(m.date)}). Nowe na jego bazie zrobisz w ⋯ → „Użyj jako bazy”.</span></div>` : ''}
+    <div class="meta-row">
+      <label class="fld"><span>Data</span><input type="date" id="m-date" data-mf="date" value="${esc(m.date)}"></label>
       ${m.initiative === 'sum' ? `<label class="fld"><span>MC sesji</span><input id="m-mc" data-mf="mc" value="${esc(m.mc || '')}" placeholder="imiona po przecinku" list="dl-names"></label>` : ''}
-    </section>
+    </div>
     ${prepHtml(m)}
-    <div class="list-tools"><div class="seg" role="group" aria-label="Widok planu"><button type="button" class="btn sm${S.editMode !== 'text' ? ' on' : ''}" data-act="edit-mode" data-v="blocks" aria-pressed="${S.editMode !== 'text'}">Bloki</button><button type="button" class="btn sm${S.editMode === 'text' ? ' on' : ''}" data-act="edit-mode" data-v="text" aria-pressed="${S.editMode === 'text'}">Tekst</button></div><span class="sp"></span>${S.editMode === 'text' ? '' : `<button type="button" class="btn sm${S.gaps ? ' on' : ''}" data-act="gaps" aria-pressed="${!!S.gaps}">${S.gaps ? 'Ukryj luki' : 'Pokaż luki'} (${gapCount(m)})</button>`}</div>
-    ${S.editMode === 'text' ? textEditorHtml(m) : `<ol class="items">${m.items.map((it, i) => itemHtml(it, i, m.items.length, null)).join('')}</ol>
-    <div class="add-row"><button type="button" class="btn" data-act="add-block">+ Blok</button><button type="button" class="btn" data-act="add-divider">+ Przerywnik</button></div>`}
-    <section class="tools">
-      <button type="button" class="btn primary" data-act="stage-link">Wyślij link sceny</button>
-      <button type="button" class="btn" data-act="download">Pobierz na telefon</button>
-      <button type="button" class="btn" data-act="download-txt">Pobierz jako tekst</button>
-      <button type="button" class="btn" data-act="versions">Historia wersji (${(m.versions || []).length})</button>
-      <button type="button" class="btn" data-act="trash-items">Kosz elementów (${(m.trash || []).length})</button>
-      ${IS_ADMIN && m.initiative !== 'sandbox' ? `<button type="button" class="btn" data-act="members" data-kind="meetings" data-oid="${m.id}">Kto widzi (${(m.members || []).length})</button>` : ''}
-      ${canCreate(m.initiative) ? '<button type="button" class="btn" data-act="duplicate">Duplikuj spotkanie</button>' : ''}
-      ${m.actual ? `<button type="button" class="btn" data-act="clear-times">Wyczyść czasy ze sceny</button>` : ''}
-      <button type="button" class="btn danger-ghost" data-act="del-meeting">Przenieś spotkanie do kosza</button>
-    </section>
+    <div class="list-tools"><div class="seg" role="group" aria-label="Widok planu"><button type="button" class="btn sm${!text ? ' on' : ''}" data-act="edit-mode" data-v="blocks" aria-pressed="${!text}">Bloki</button><button type="button" class="btn sm${text ? ' on' : ''}" data-act="edit-mode" data-v="text" aria-pressed="${text}">Tekst</button></div><span class="sp"></span></div>
+    ${text ? textEditorHtml(m) : `<ol class="items">${m.items.map((it, i) => itemHtml(it, i, m.items.length, null)).join('')}</ol>${m.items.length ? '' : '<p class="empty">Plan jest pusty. Dotknij + na dole, żeby dodać blok albo przerywnik.</p>'}`}
   </main>
+  <div class="dock"><button type="button" class="play" data-act="stage">${I('play')}<span>Scena</span></button>${text ? '' : `<button type="button" class="fab gl${S.pop === 'add' ? ' open' : ''}" data-act="pop" data-k="add" aria-label="Dodaj blok albo przerywnik" aria-expanded="${S.pop === 'add'}">${I('plus')}</button>`}</div>
   <datalist id="dl-names">${names().map(n => `<option value="${esc(n)}"></option>`).join('')}</datalist>`;
 }
 function actualSec(m, it){ const a = (m && m.actual) || {}; return (a[it.id] || 0) + (it.children || []).reduce((s, c) => s + (a[c.id] || 0), 0); }
@@ -1190,18 +1429,16 @@ function gapsOf(it, parent){
 }
 function gapCount(m){ let n = 0; (m.items || []).forEach(b => { if (gapsOf(b, null).length) n++; (b.children || []).forEach(c => { if (gapsOf(c, b).length) n++; }); }); return n; }
 function headInner(it, parent){
-  const open = S.expanded.has(it.id), m = cur(), act = actualSec(m, it);
-  const meta = [it.leader, hasMin(it.minutes) ? it.minutes + ' min' : ''].filter(Boolean).join(' · ');
-  const gaps = S.gaps ? gapsOf(it, parent) : [];
+  const open = S.expanded.has(it.id);
+  const meta = it.leader || '';
   const peek = (!open && (it.say || it.note)) ? `<span class="item-peek">${esc((it.say || it.note).replace(/\s+/g, ' ').slice(0, 120))}</span>` : '';
   return `<span class="item-title">${it.title ? esc(it.title) : '<i>Bez nazwy</i>'}</span>
-    <span class="item-meta">${it.hidden ? '<span class="tag">ukryte</span>' : ''}${esc(meta)}${act >= 30 ? `<span class="actual" title="Faktyczny czas z ostatniej sceny">było ${Math.round(act / 60)} min</span>` : ''}</span>${peek}
-    ${gaps.length ? `<span class="gaps">${gaps.map(g => `<span class="tag gap">${g}</span>`).join('')}</span>` : ''}`;
+    <span class="item-meta">${it.hidden ? '<span class="tag">ukryte</span>' : ''}${esc(meta)}</span>${peek}`;
 }
 function itemHtml(it, i, n, parent){
-  const open = S.expanded.has(it.id), gap = S.gaps && gapsOf(it, parent).length;
-  return `<li class="item k-${it.kind}${it.hidden ? ' is-hidden' : ''}${open ? ' is-open' : ''}${gap ? ' is-gap' : ''}" data-id="${it.id}">
-    <div class="item-row"><span class="handle" aria-hidden="true" title="Przeciągnij, aby zmienić kolejność">⠿</span><button type="button" class="item-head" data-act="toggle" aria-expanded="${open}">${headInner(it, parent)}</button></div>
+  const open = S.expanded.has(it.id);
+  return `<li class="item k-${it.kind}${it.hidden ? ' is-hidden' : ''}${open ? ' is-open' : ''}" data-id="${it.id}">
+    <div class="item-row"><span class="handle" aria-hidden="true" title="Przeciągnij, aby zmienić kolejność">${I('grip')}</span><button type="button" class="item-head" data-act="toggle" aria-expanded="${open}">${headInner(it, parent)}</button></div>
     ${open ? panelHtml(it, i, n) : ''}
     ${it.kind === 'block' ? `<ol class="children">${(it.children || []).map((c, j) => itemHtml(c, j, it.children.length, it)).join('')}</ol>` : ''}
   </li>`;
@@ -1210,16 +1447,11 @@ function panelHtml(it, i, n){
   const id = it.id;
   return `<div class="panel">
     <label class="fld"><span>Nazwa</span><input id="f-${id}-title" data-f="title" value="${esc(it.title)}"></label>
-    <div class="meta-row">
-      <label class="fld"><span>Prowadzi</span><input id="f-${id}-leader" data-f="leader" value="${esc(it.leader)}" list="dl-names" placeholder="imię" autocomplete="off"></label>
-      <label class="fld w-num"><span>Czas (min)</span><input id="f-${id}-minutes" data-f="minutes" type="number" inputmode="numeric" min="0" max="600" value="${hasMin(it.minutes) ? it.minutes : ''}"></label>
-    </div>
+    <label class="fld"><span>Prowadzi</span><input id="f-${id}-leader" data-f="leader" value="${esc(it.leader)}" list="dl-names" placeholder="imię" autocomplete="off"></label>
     ${it.kind !== 'divider' ? `
     <label class="fld"><span>Do powiedzenia</span><textarea id="f-${id}-say" data-f="say" rows="2" placeholder="To, co mówisz na scenie">${esc(it.say)}</textarea></label>
     <label class="fld"><span>Uwaga dla MC</span><textarea id="f-${id}-note" data-f="note" rows="1" placeholder="Przypomnienie tylko dla Ciebie">${esc(it.note)}</textarea></label>` : ''}
     <div class="toolbar">
-      <button type="button" class="btn sm" data-act="up" ${i === 0 ? 'disabled' : ''} aria-label="Przesuń wyżej">↑ Wyżej</button>
-      <button type="button" class="btn sm" data-act="down" ${i === n - 1 ? 'disabled' : ''} aria-label="Przesuń niżej">↓ Niżej</button>
       <button type="button" class="btn sm" data-act="stage-here" ${it.hidden ? 'disabled' : ''}>▶ Scena od tego punktu</button>
       <button type="button" class="btn sm" data-act="hide">${it.hidden ? 'Pokaż' : 'Ukryj'}</button>
       ${it.kind === 'block' ? '<button type="button" class="btn sm" data-act="add-child">+ Podpunkt</button>' : ''}
@@ -1239,8 +1471,7 @@ function sheetHtml(){
     const nextNo = sum ? sessionsOf(s.zid).length + 1 : 0;
     inner = `<h2>${sum ? 'Nowa sesja · ' + esc(z ? z.title : 'SUM') : 'Nowe spotkanie · ' + INIT[s.init].name}</h2>
       <label class="fld"><span>Nazwa</span><input id="n-title" value="${sum ? 'Sesja ' + nextNo : ''}" placeholder="${sum ? 'Sesja ' + nextNo : INIT[s.init].name + ' ' + shortDate(todayStr())}"></label>
-      <div class="meta-row"><label class="fld"><span>Data</span><input id="n-date" type="date" value="${todayStr()}"></label>
-        <label class="fld"><span>Start</span><input id="n-start" type="time"></label></div>
+      <label class="fld"><span>Data</span><input id="n-date" type="date" value="${todayStr()}"></label>
       ${sum ? `<label class="fld"><span>MC sesji</span><input id="n-mc" list="dl-names-s" placeholder="imiona po przecinku" autocomplete="off"></label><datalist id="dl-names-s">${names().map(n => `<option value="${esc(n)}"></option>`).join('')}</datalist>` : ''}
       <label class="fld"><span>Na bazie</span><select id="n-base">
         <option value="tpl">${sum ? 'Szablon sesji SUM (5 bloków)' : 'Szablon MC (6 bloków)'}</option>
@@ -1269,6 +1500,7 @@ function sheetHtml(){
   else if (s.type === 'game') { const g = S.games[s.gid]; inner = g ? gameSheetHtml(g) : ''; }
   else if (s.type === 'game-pick') inner = gamePickHtml();
   else if (s.type === 'help') inner = helpHtml();
+  else if (s.type === 'scena-pick') { const ch = stageChoices(TABS.includes(S.tab) ? S.tab : 'beloved'), nx = nextMeeting(S.tab); inner = `<h2>Które spotkanie?</h2>${ch.length ? `<div class="cards">${ch.map(m => `<button type="button" class="card" data-act="scena-go" data-mid="${m.id}"><span class="card-date">${fmtDate(m.date)}${nx && nx.id === m.id ? ' · najbliższe' : ''}</span><span class="card-meta">${I('play')}</span><span class="card-title">${esc(m.title || 'Bez nazwy')}</span></button>`).join('')}</div>` : '<p class="empty">Brak spotkań w tej zakładce.</p>'}<div class="row"><button type="button" class="btn" data-act="sheet-close">Anuluj</button></div>`; }
   else if (s.type === 'ann') { const a = S.ann[s.aid]; inner = a ? annSheetHtml(a) : ''; }
   else if (s.type === 'ann-pick') inner = annPickHtml();
   else if (s.type === 'account') {
@@ -1484,26 +1716,33 @@ function seedGames(){
 function helpHtml(){
   const sec = (q, body, open) => `<details class="help"${open ? ' open' : ''}><summary>${q}</summary><div>${body}</div></details>`;
   return `<h2>Instrukcja</h2><p>Pulpit MC służy do dwóch rzeczy: szybko przygotować plan spotkania i poprowadzić je z telefonu.</p>
-  ${sec('Jak przygotować spotkanie?', `<ol><li>Wybierz zakładkę (Beloved, Source Youth albo SUM) i dotknij „+ Nowe spotkanie”. Ten przycisk widzi osoba z dostępem do całej zakładki. Jeśli go nie masz, edytujesz spotkania, które Ci udostępniono.</li><li>W „Na bazie” wybierz szablon MC albo skopiuj plan z poprzedniego spotkania.</li><li>Dotknij punktu, żeby go otworzyć. Wpisz, kto prowadzi, ile trwa, co mówisz („Do powiedzenia”) i przypomnienie tylko dla siebie („Uwaga dla MC”).</li><li>Kolejność zmienisz, przeciągając za ⠿ albo strzałkami. Punkt, który może wrócić, lepiej ukryć niż usuwać.</li><li>„Pokaż luki” zaznacza punkty bez prowadzącego albo bez notatki.</li><li>„📋 Przed sesją” (na Beloved i SY „Przed spotkaniem”) to notatka do przygotowania. Nie widać jej na scenie ani w linku sceny.</li></ol><p>Wszystko zapisuje się samo.</p>`, true)}
-  ${sec('Jak pisać plan jak notatki?', `<p>W spotkaniu przełącz „Bloki” na „Tekst”. To ten sam plan: zmiana w tekście od razu jest w blokach i na odwrót.</p><ul><li><code># Blok</code>: linia z krzyżykiem zaczyna blok, np. <code># 🎳 Gra - Daniel, 10 min</code>.</li><li>Zwykła linia to punkt. Po myślniku możesz dopisać imię i czas: <code>Powitanie - Ola, 2 min</code>. Oba są opcjonalne.</li><li><code>- tekst</code> to to, co mówisz, a <code>* tekst</code> to uwaga tylko dla Ciebie.</li><li><code>--- Słowo / grupki ---</code> to przerywnik.</li><li><code>(ukryte)</code> na początku nazwy ukrywa punkt na scenie.</li></ul><p>Na scenie dotknij ☰ i wybierz „Cały tekst”, żeby czytać cały plan jak kartkę. Bieżący punkt jest podświetlony, a „Dalej” przewija do następnego.</p>`)}
-  ${sec('Jak prowadzić ze sceny?', `<ul><li>„Scena” otwiera plan od początku, a „▶ Scena od tego punktu” od wybranego miejsca.</li><li>„Dalej” albo przesunięcie palcem w lewo to następny punkt, ‹ to poprzedni. Nazwa następnego punktu jest na przycisku „Dalej”, a poprzedniego w szarej linii „było”.</li><li>☰ w lewym górnym rogu pokazuje cały plan. Dotknij punktu, żeby tam przejść.</li><li>A− i A+ zmieniają wielkość tekstu.</li><li>Żeby wyjść, przytrzymaj „Wyjdź”.</li><li>Pomarańczowa kropka przy zegarze oznacza, że ekran może zgasnąć. Ustaw w telefonie dłuższą autoblokadę.</li></ul>`)}
-  ${sec('Jak dać plan komuś, kto nie ma konta?', `<p>W spotkaniu dotknij „Wyślij link sceny” i wyślij link. Otworzy się w każdej przeglądarce, bez logowania. To kopia planu z tej chwili: po zmianach wyślij nowy link.</p>`)}
-  ${sec('Jak korzystać z bazy gier?', `<ul><li>Zakładka „Baza”: szukaj po nazwie i opisie, filtruj po kategorii i energii, a „🎲 Losuj” podsunie grę, której dawno nie było.</li><li>W planie otwórz punkt i dotknij „🎳 Wstaw grę”. Czas, zasady i link trafią do planu.</li><li>Czerwony znacznik „była DD.MM” oznacza, że gra była w ostatnich 3 tygodniach.</li><li>Dopisuj zasady, miejsce i sprzęt. „Brak opisu” pokazuje, czego jeszcze brakuje.</li></ul>`)}
-  ${canAnn() ? sec('Jak działają ogłoszenia?', `<p>W „Baza → Ogłoszenia” wpisz ogłoszenie raz, z datą ważności i grupą. W planie dotknij „📣 Wstaw ogłoszenie”, a zobaczysz tylko te aktualne w dniu spotkania.</p>`) : ''}
-  ${sec('Jak zaplanować zjazd SUM?', `<p>W zakładce SUM dodaj zjazd, uzupełnij daty i zespół MC, a potem dodawaj sesje. Każda sesja ma własny plan i swoje „MC sesji”. Przycisk „📄 Cały zjazd jako tekst” pokazuje wszystkie sesje jedna pod drugą. Zmiany tam to te same dane co w sesjach, nie osobna kopia.</p>`)}
+  ${sec('Jak przygotować spotkanie?', `<ol><li>Wybierz zakładkę (Beloved, Source Youth albo SUM) i dotknij „+” na dole. Ten przycisk widzi osoba z dostępem do całej zakładki. Jeśli go nie masz, edytujesz spotkania, które Ci udostępniono.</li><li>W „Na bazie” wybierz szablon MC albo skopiuj plan z poprzedniego spotkania.</li><li>Dotknij punktu, żeby go otworzyć. Wpisz, kto prowadzi, co mówisz („Do powiedzenia”) i przypomnienie tylko dla siebie („Uwaga dla MC”).</li><li>Kolejność zmienisz, przeciągając za ≡. Punkt, który może wrócić, lepiej ukryć niż usuwać.</li><li>„Pokaż luki” zaznacza punkty bez prowadzącego albo bez notatki.</li><li>„📋 Przed sesją” (na Beloved i SY „Przed spotkaniem”) to notatka do przygotowania. Nie widać jej na scenie ani w linku sceny.</li></ol><p>Wszystko zapisuje się samo.</p>`, true)}
+  ${sec('Jak pisać plan jak notatki?', `<p>W spotkaniu przełącz „Bloki” na „Tekst”. To ten sam plan: zmiana w tekście od razu jest w blokach i na odwrót.</p><ul><li><code># Blok</code>: linia z krzyżykiem zaczyna blok, np. <code># 🎳 Gra - Daniel</code>.</li><li>Zwykła linia to punkt. Po myślniku możesz dopisać imię: <code>Powitanie - Ola</code>.</li><li><code>- tekst</code> to to, co mówisz, a <code>* tekst</code> to uwaga tylko dla Ciebie.</li><li><code>--- Słowo / grupki ---</code> to przerywnik.</li><li><code>(ukryte)</code> na początku nazwy ukrywa punkt na scenie.</li></ul><p>Na scenie dotknij ☰ i wybierz „Cały tekst”, żeby czytać cały plan jak kartkę. Bieżący punkt jest podświetlony, a „Dalej” przewija do następnego.</p>`)}
+  ${sec('Jak prowadzić ze sceny?', `<ul><li>„Scena” otwiera plan od początku, a „▶ Scena od tego punktu” od wybranego miejsca.</li><li>„Dalej” albo przesunięcie palcem w lewo to następny punkt, ‹ to poprzedni. Nazwa następnego punktu jest na przycisku „Dalej”, a poprzedniego w szarej linii „było”.</li><li>☰ w lewym górnym rogu pokazuje cały plan. Dotknij punktu, żeby tam przejść.</li><li>A− i A+ zmieniają wielkość tekstu.</li><li>Żeby wyjść, przytrzymaj „Wyjdź”.</li><li>Czerwona kropka przy zegarze oznacza, że ekran może zgasnąć. Ustaw w telefonie dłuższą autoblokadę.</li></ul>`)}
+  ${sec('Jak dać plan komuś, kto nie ma konta?', `<p>W spotkaniu dotknij ⋯ → Udostępnij → „Wyślij link sceny”. Otworzy się w każdej przeglądarce, bez logowania. To kopia planu z tej chwili: po zmianach wyślij nowy link.</p>`)}
+  ${sec('Jak korzystać z bazy gier?', `<ul><li>„Baza gier i ogłoszeń” w menu ⋯: szukaj po nazwie i opisie, filtruj po kategorii i energii, a „🎲 Losuj” podsunie grę, której dawno nie było.</li><li>W planie otwórz punkt i dotknij „🎳 Wstaw grę”. Czas, zasady i link trafią do planu.</li><li>Czerwony znacznik „była DD.MM” oznacza, że gra była w ostatnich 3 tygodniach.</li><li>Dopisuj zasady, miejsce i sprzęt. „Brak opisu” pokazuje, czego jeszcze brakuje.</li></ul>`)}
+  ${canAnn() ? sec('Jak działają ogłoszenia?', `<p>W „Baza gier i ogłoszeń → Ogłoszenia” (menu ⋯) wpisz ogłoszenie raz, z datą ważności i grupą. W planie dotknij „📣 Wstaw ogłoszenie”, a zobaczysz tylko te aktualne w dniu spotkania.</p>`) : ''}
+  ${sec('Jak zaplanować zjazd SUM?', `<p>W zakładce SUM dodaj zjazd, uzupełnij daty i zespół MC, a potem dodawaj sesje. Kolejność sesji zmienisz, przeciągając je za ≡. Każda sesja ma własny plan i swoje „MC sesji”. Przycisk „📄 Cały zjazd jako tekst” pokazuje wszystkie sesje jedna pod drugą. Zmiany tam to te same dane co w sesjach, nie osobna kopia.</p>`)}
   ${sec('Do czego jest 🧪 Piaskownica?', `<p>To wspólne miejsce do ćwiczeń. Każdy z dostępem może tu założyć spotkanie, widzi ćwiczenia innych i może je razem z nimi zmieniać. Nic stąd nie trafia do archiwum ani do statystyk gier. Na karcie widać, kto zaczął ćwiczenie.</p>`)}
-  ${sec('Co, jeśli coś usunę albo zepsuję?', `<ul><li>„Cofnij” na górze odwraca ostatnie zmiany.</li><li>„Kosz elementów” i „Historia wersji” są na dole spotkania.</li><li>Usunięte spotkania leżą w koszu na stronie głównej przez 30 dni.</li></ul>`)}
-  ${sec('Czy działa bez internetu?', `<p>Tak, jeśli plan był wcześniej otwarty na tym telefonie. Zmiany wyślą się, gdy wróci sieć. Na wszelki wypadek „Pobierz na telefon” zapisze plik, który działa całkiem bez sieci.</p>`)}
+  ${sec('Co, jeśli coś usunę albo zepsuję?', `<ul><li>Strzałka ↶ na górze odwraca ostatnie zmiany.</li><li>„Kosz elementów” i „Historia wersji” są w menu ⋯ spotkania.</li><li>Usunięte spotkania leżą 30 dni w Koszu (menu ⋯ na liście).</li></ul>`)}
+  ${sec('Czy działa bez internetu?', `<p>Tak, jeśli plan był wcześniej otwarty na tym telefonie. Zmiany wyślą się, gdy wróci sieć. Na wszelki wypadek ⋯ → Udostępnij → „Pobierz na telefon” zapisze plik, który działa całkiem bez sieci.</p>`)}
   ${sec('Jak dodać ikonę na ekran telefonu?', `<p>iPhone: otwórz stronę w Safari, dotknij „Udostępnij” i wybierz „Do ekranu początkowego”. Android: w Chrome menu ⋮ i „Dodaj do ekranu głównego”. Nie wylogowuj się na swoim telefonie, wtedy plan działa też bez sieci.</p>`)}
-  ${IS_ADMIN ? sec('Dla administratora: kto co widzi?', `<ul><li>Konto → „Osoby z dostępem”: dodaj Gmail i imię. Bez tego nikt się nie zaloguje.</li><li>Zaznacz „wszystko” przy zakładce, a osoba zobaczy wszystkie spotkania tej zakładki, także przyszłe.</li><li>Bez zaznaczeń osoba widzi tylko spotkania, do których dodasz ją w spotkaniu przyciskiem „Kto widzi”. Przy SUM zrób to w zjeździe, to obejmie wszystkie jego sesje.</li><li>Nowe spotkania w zakładce zakładają tylko osoby z „wszystko” przy tej zakładce. Osoba z wybranymi spotkaniami może je edytować, ale nowe zakłada tylko w 🧪 Piaskownicy.</li><li>„Ogłoszenia” zaznaczasz osobno. Bazę gier i piaskownicę widzą wszyscy.</li><li>Raz w miesiącu pobierz „Kopię zapasową” z dołu strony głównej.</li></ul>`) : ''}
+  ${IS_ADMIN ? sec('Dla administratora: kto co widzi?', `<ul><li>⋯ → Profil → „Osoby z dostępem”: dodaj Gmail i imię. Bez tego nikt się nie zaloguje.</li><li>Zaznacz „wszystko” przy zakładce, a osoba zobaczy wszystkie spotkania tej zakładki, także przyszłe.</li><li>Bez zaznaczeń osoba widzi tylko spotkania, do których dodasz ją w spotkaniu przyciskiem „Kto widzi”. Przy SUM zrób to w zjeździe, to obejmie wszystkie jego sesje.</li><li>Nowe spotkania w zakładce zakładają tylko osoby z „wszystko” przy tej zakładce. Osoba z wybranymi spotkaniami może je edytować, ale nowe zakłada tylko w 🧪 Piaskownicy.</li><li>„Ogłoszenia” zaznaczasz osobno. Bazę gier i piaskownicę widzą wszyscy.</li><li>Raz w miesiącu pobierz „Kopię zapasową” z dołu strony głównej.</li></ul>`) : ''}
   <div class="row"><button type="button" class="btn primary" data-act="sheet-close">Zamknij</button></div>`;
 }
 
 /* ---------- Logowanie i dostęp ---------- */
+const IN_APP = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|MessengerForiOS|Line\/|Snapchat|TikTok|musical_ly|Twitter|LinkedInApp|GSA\/|; wv\)/i.test(navigator.userAgent || '');
 function authHtml(){
   const denied = S.mode === 'denied';
+  if (S.mode === 'neterr') return `<main class="auth"><div class="auth-card"><h1 class="brand">Pulpit MC</h1>
+    <p>Nie udało się sprawdzić dostępu dla <b>${esc(ME ? ME.email : '')}</b>. Najczęściej to słaby internet albo blokada w przeglądarce.</p>
+    <p class="auth-err">Kod: ${esc(S.lastErr || 'nieznany')}</p>
+    <button type="button" class="btn primary big" data-act="reload">Spróbuj ponownie</button>
+    <button type="button" class="btn ghost big" data-act="logout">Wyloguj i wybierz inne konto</button></div></main>`;
   return `<main class="auth"><div class="auth-card">
     <h1 class="brand">Pulpit MC</h1>
+    ${IN_APP && !ME ? `<p class="auth-warn">Otwierasz Pulpit w aplikacji (np. Messenger, Instagram). Google blokuje tam logowanie. Otwórz link w Safari albo Chrome: menu ⋯ albo ikona kompasu → „Otwórz w przeglądarce”.</p><button type="button" class="btn big" data-act="copy-url">Kopiuj adres strony</button>` : ''}
     ${denied ? (S.myReq ? `<p>Prośba o dostęp dla <b>${esc(ME ? ME.email : '')}</b> czeka na Tymka (wysłana ${fmtStamp(S.myReq.createdAt)}). Gdy ją przyjmie, ta strona sama się otworzy.</p>
       <p class="req-note">„${esc(S.myReq.note || '')}”</p>
       <button type="button" class="btn big" data-act="req-cancel">Wycofaj prośbę</button>
@@ -1527,7 +1766,10 @@ function watchMyRequest(uid){
 function sendRequest(){
   const name = ((ME && ME.name) || '').split(' ')[0].slice(0, 60), note = $('#req-note').value.trim().slice(0, 300);
   if (note.length < 3) { toast('Napisz kilka słów, kim jesteś.'); $('#req-note').focus(); return; }
-  F.setDoc(F.doc(FDB, 'requests', ME.email), { name, note, createdAt: Date.now() }).then(() => toast('Prośba wysłana.'), writeErr);
+  F.setDoc(F.doc(FDB, 'requests', ME.email), { name, note, createdAt: Date.now() }).then(() => toast('Prośba wysłana.'), e => {
+    const c = (e && e.code) || 'błąd';
+    toast(c === 'permission-denied' ? 'Baza odrzuciła prośbę (permission-denied). Daj znać Tymkowi: trzeba opublikować aktualne reguły bazy.' : 'Nie udało się wysłać prośby (' + c + '). Sprawdź internet i spróbuj jeszcze raz.');
+  });
 }
 function subscribeRequests(){
   unsubs.push(F.onSnapshot(F.collection(FDB, 'requests'), snap => {
@@ -1598,19 +1840,19 @@ function createMeeting(){
   let title = $('#n-title').value.trim();
   if (!title) title = sum ? 'Sesja ' + (sessionsOf(s.zid).length + 1) : INIT[s.init].name + (date ? ' ' + shortDate(date) : '');
   const src = !/^(tpl|tpl-sum|empty)$/.test(base) && S.meetings[base];
-  const m = { id: rid(), initiative: s.init, zjazdId: sum ? s.zid : null, title, date, start: $('#n-start').value || (src && src.start) || '',
+  const m = { id: rid(), initiative: s.init, zjazdId: sum ? s.zid : null, title, date, start: '',
     mc: sum ? ($('#n-mc').value || '').trim() : '', items: src ? cloneItems(src.items) : base === 'empty' ? [] : (sum || base === 'tpl-sum' ? templateSum() : templateMlo()),
     trash: [], versions: [], members: newMembers(sum ? s.zid : null), author: myFirstName(), createdAt: Date.now(), deletedAt: null };
+  if (sum) { const ss = sessionsOf(s.zid); if (ss.some(x => typeof x.pos === 'number')) m.pos = ss.length; }
   S.meetings[m.id] = m; persist('meetings', m.id); S.sheet = null; openMeeting(m.id);
 }
-function stageData(m){ return { title: m.title, date: m.date, start: m.start, mc: m.mc, initiativeName: INIT[m.initiative].name + (m.zjazdId && S.zjazdy[m.zjazdId] ? ' · ' + S.zjazdy[m.zjazdId].title : ''), items: m.items }; }
+function stageData(m){ return { title: m.title, date: m.date, mc: m.mc, initiativeName: INIT[m.initiative].name + (m.zjazdId && S.zjazdy[m.zjazdId] ? ' · ' + S.zjazdy[m.zjazdId].title : ''), items: m.items }; }
 function openStage(startId){
   const m = cur(); if (!m) return;
   S.view = 'stage';
   const host = $('#stage-root'); host.hidden = false; $('#app').hidden = true;
   try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {}
   stopStage = mountStage(host, stageData(m), { startId: startId || null, mode: S.editMode === 'text' ? 'text' : 'slide', onExit: (ix, times) => {
-    if (times && Object.keys(times).length) { m.actual = Object.assign({}, m.actual || {}, times); m.actualAt = Date.now(); persist('meetings', m.id); }
     host.hidden = true; $('#app').hidden = false; S.view = 'editor'; stopStage = null;
     try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
     render();
@@ -1618,9 +1860,9 @@ function openStage(startId){
 }
 
 function staticHtml(d, stamp){
-  let h = `<header class="sx-h"><p>${esc(d.initiativeName)}${d.date ? ' · ' + esc(d.date.split('-').reverse().join('.')) : ''}${d.start ? ' · start ' + esc(d.start) : ''}</p><h1>${esc(d.title)}</h1>${d.mc ? `<p>MC: ${esc(d.mc)}</p>` : ''}<p>Kopia z ${esc(stamp)}</p></header>`;
+  let h = `<header class="sx-h"><p>${esc(d.initiativeName)}${d.date ? ' · ' + esc(d.date.split('-').reverse().join('.')) : ''}</p><h1>${esc(d.title)}</h1>${d.mc ? `<p>MC: ${esc(d.mc)}</p>` : ''}<p>Kopia z ${esc(stamp)}</p></header>`;
   (d.items || []).filter(b => !b.hidden).forEach(b => {
-    const meta = it => [it.leader, hasMin(it.minutes) ? it.minutes + ' min' : ''].filter(Boolean).map(esc).join(' · ');
+    const meta = it => esc(it.leader || '');
     const body = it => (it.say ? `<p class="sx-say">${esc(it.say)}</p>` : '') + (it.note ? `<p class="sx-note">Dla Ciebie: ${esc(it.note)}</p>` : '');
     h += `<section class="sx-b"><h2>${esc(b.title)}</h2>${meta(b) ? `<p class="sx-m">${meta(b)}</p>` : ''}${body(b)}`;
     (b.children || []).filter(c => !c.hidden).forEach(c => { h += `<div class="sx-p"><h3>${esc(c.title)}</h3>${meta(c) ? `<p class="sx-m">${meta(c)}</p>` : ''}${body(c)}</div>`; });
@@ -1628,7 +1870,7 @@ function staticHtml(d, stamp){
   });
   return h;
 }
-const STATIC_CSS = `[hidden]{display:none!important}html,body{margin:0;background:#000;color:#fff}body{font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:24px;line-height:1.4}#static{padding:24px 20px 60px}.sx-h p{color:#a8aebb;font-size:18px;margin:4px 0}.sx-h h1{margin:8px 0}.sx-b{border-top:2px solid #6aa8ff;margin-top:28px;padding-top:12px}.sx-b h2{color:#6aa8ff;margin:0 0 6px}.sx-p{margin:16px 0 0 12px}.sx-p h3{margin:0 0 4px}.sx-m{color:#a8aebb;font-size:18px;margin:0 0 6px}.sx-say{white-space:pre-wrap;margin:0 0 8px}.sx-note{white-space:pre-wrap;color:#cfe2ff;font-size:20px;margin:0}`;
+const STATIC_CSS = `[hidden]{display:none!important}html,body{margin:0;background:#000;color:#fff}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;font-size:24px;line-height:1.4}#static{padding:24px 20px 60px}.sx-h p{color:#a8aebb;font-size:18px;margin:4px 0}.sx-h h1{margin:8px 0}.sx-b{border-top:2px solid #5fbf93;margin-top:28px;padding-top:12px}.sx-b h2{color:#5fbf93;margin:0 0 6px}.sx-p{margin:16px 0 0 12px}.sx-p h3{margin:0 0 4px}.sx-m{color:#a8aebb;font-size:18px;margin:0 0 6px}.sx-say{white-space:pre-wrap;margin:0 0 8px}.sx-note{white-space:pre-wrap;color:#d2efe1;font-size:20px;margin:0}`;
 function buildStandalone(m){
   const d = stageData(m), stamp = fmtStamp(Date.now());
   const json = JSON.stringify(d).replace(/</g, '\\u003c');
@@ -1638,8 +1880,8 @@ function buildStandalone(m){
 }
 function buildText(m){
   const d = stageData(m);
-  let t = `${d.title}\n${d.initiativeName}${d.date ? ' · ' + d.date.split('-').reverse().join('.') : ''}${d.start ? ' · start ' + d.start : ''}\n${d.mc ? 'MC: ' + d.mc + '\n' : ''}\n`;
-  const line = (it, ind) => { let s = ind + it.title + ([it.leader, hasMin(it.minutes) ? it.minutes + ' min' : ''].filter(Boolean).length ? '  [' + [it.leader, hasMin(it.minutes) ? it.minutes + ' min' : ''].filter(Boolean).join(', ') + ']' : '') + '\n';
+  let t = `${d.title}\n${d.initiativeName}${d.date ? ' · ' + d.date.split('-').reverse().join('.') : ''}\n${d.mc ? 'MC: ' + d.mc + '\n' : ''}\n`;
+  const line = (it, ind) => { let s = ind + it.title + (it.leader ? '  [' + it.leader + ']' : '') + '\n';
     if (it.say) s += it.say.split('\n').map(l => ind + '  ' + l).join('\n') + '\n'; if (it.note) s += ind + '  (dla Ciebie: ' + it.note.replace(/\n/g, ' ') + ')\n'; return s; };
   d.items.filter(b => !b.hidden).forEach(b => { t += '\n' + line(b, '').replace(/^/, '■ '); (b.children || []).filter(c => !c.hidden).forEach(c => { t += line(c, '   • '); }); });
   return t;
@@ -1668,21 +1910,34 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-act]'); if (!a) return;
   const act = a.dataset.act;
   if (act === 'sheet-bg' && e.target !== a) return;
+  if (S.pop && !['pop', 'share-toggle', 'fs', 'theme'].includes(act)) { S.pop = null; S.share = false; }
   const li = a.closest('[data-id]'), m = cur();
   const r = li && m ? find(m, li.dataset.id) : null;
   switch (act) {
-    case 'tab': S.tab = a.dataset.k; lsSet('mc-tab', S.tab); S.showPast = false; S.q = ''; render(); break;
+    case 'tab': { const l = document.querySelector('.seg2 .lens'); if (l) S.lensFrom = [l.offsetLeft, l.offsetWidth]; S.tab = a.dataset.k; lsSet('mc-tab', S.tab); S.showPast = false; S.q = ''; render(); break; }
+    case 'pop': S.pop = S.pop === a.dataset.k ? null : a.dataset.k; S.share = false; render(); break;
+    case 'pop-close': render(); break;
+    case 'share-toggle': S.share = !S.share; render(); break;
+    case 'search-open': S.search = true; S.q = ''; S.focusSearch = true; render(); break;
+    case 'search-close': S.search = false; S.q = ''; render(); break;
+    case 'page': S.page = a.dataset.k; S.search = false; render(); window.scrollTo(0, 0); break;
+    case 'page-back': S.page = null; render(); window.scrollTo(0, 0); break;
+    case 'fs': { let v = 30; try { const x = Number(localStorage.getItem('mc-stage-fs')); if (x >= 20 && x <= 60) v = x; } catch (err) {} lsSet('mc-stage-fs', String(Math.min(60, Math.max(20, v + Number(a.dataset.d))))); render(); break; }
+    case 'theme': { const v = a.dataset.v; if (v === 'auto') { try { localStorage.removeItem('mc-theme'); } catch (err) {} } else lsSet('mc-theme', v); applyTheme(v); render(); break; }
+    case 'scena': { if (scenaHeld) { scenaHeld = false; break; } if (a.dataset.mid) { S.openId = a.dataset.mid; S.view = 'editor'; render(); openStage(); } break; }
+    case 'scena-go': S.sheet = null; S.openId = a.dataset.mid; S.view = 'editor'; render(); openStage(); break;
+    case 'copy-stage-link': makeStageLink(m).then(url => { try { navigator.clipboard.writeText(url).then(() => toast('Skopiowano link sceny.'), () => { S.sheet = { type: 'link', url }; render(); }); } catch (err) { S.sheet = { type: 'link', url }; render(); } }).catch(() => toast('Nie udało się utworzyć linku.')); break;
     case 'open': openMeeting(a.dataset.mid); break;
     case 'zj-text': { S.zid = a.dataset.zid; S.view = 'zjtext'; S.openId = null; render(); window.scrollTo(0, 0); break; }
     case 'zj-mode': { const ta = document.querySelector('textarea[data-zt]'); if (ta) { clearTimeout(txTs['z' + ta.dataset.zt]); applyZjText(ta.dataset.zt, ta.value, true); } S.zjMode = a.dataset.v; lsSet('mc-zj-mode', S.zjMode); render(); break; }
     case 'zj-copy': { const txt = zjAllText(S.zid); const fb = () => { const ta = document.querySelector('textarea[data-zt]'); if (ta) { ta.focus(); ta.select(); toast('Zaznaczyłem tekst, skopiuj go ręcznie.'); } else toast('Nie udało się skopiować. Przełącz na „Jeden tekst” i zaznacz ręcznie.'); }; try { navigator.clipboard.writeText(txt).then(() => toast('Skopiowano cały zjazd.'), fb); } catch (err) { fb(); } break; }
     case 'zt-jump': { e.preventDefault(); const el = document.getElementById('zt-' + a.dataset.mid); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); break; }
-    case 'home': S.view = 'home'; S.openId = null; render(); window.scrollTo(0, 0); break;
+    case 'home': S.view = 'home'; S.openId = null; S.pop = null; render(); window.scrollTo(0, 0); break;
     case 'show-past': S.showPast = true; render(); break;
     case 'new': S.sheet = { type: 'new', init: a.dataset.k, zid: a.closest('[data-zid]') ? a.closest('[data-zid]').dataset.zid : null }; render(); setTimeout(() => { const t = $('#n-title'); if (t && matchMedia('(pointer:fine)').matches) t.focus(); }, 0); break;
     case 'create': createMeeting(); break;
     case 'sheet-close': case 'sheet-bg': S.sheet = null; render(); break;
-    case 'new-zjazd': { const n = Object.values(S.zjazdy).filter(z => !z.deletedAt).length + 1; const z = { id: rid(), title: 'Zjazd ' + n, dates: '', team: '', members: newMembers(null), createdAt: Date.now(), deletedAt: null }; S.zjazdy[z.id] = z; persist('zjazdy', z.id); S.expanded.add(z.id); render(); break; }
+    case 'new-zjazd': { const n = Object.values(S.zjazdy).filter(z => !z.deletedAt).length + 1; const z = { id: rid(), title: 'Zjazd ' + n, dates: '', team: '', members: newMembers(null), createdAt: Date.now(), deletedAt: null }; S.zjazdy[z.id] = z; persist('zjazdy', z.id); S.expanded.add(z.id); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); toast('Dodano zjazd. Uzupełnij daty i zespół MC.'); break; }
     case 'zj-edit': { const zid = a.closest('[data-zid]').dataset.zid; S.expanded.has(zid) ? S.expanded.delete(zid) : S.expanded.add(zid); render(); break; }
     case 'del-zjazd': { const z = S.zjazdy[a.closest('[data-zid]').dataset.zid]; z.deletedAt = Date.now(); persist('zjazdy', z.id); render(); toast('Zjazd przeniesiony do kosza.', 'Cofnij', () => { z.deletedAt = null; persist('zjazdy', z.id); render(); }); break; }
     case 'restore': { const row = a.closest('[data-oid]'), o = S[row.dataset.kind][row.dataset.oid]; o.deletedAt = null; persist(row.dataset.kind, o.id); S.confirm = null; render(); toast('Przywrócono.'); break; }
@@ -1718,6 +1973,8 @@ document.addEventListener('click', e => {
     case 'req-accept': acceptRequest(a.closest('[data-rq]').dataset.rq); break;
     case 'req-reject': { const em = a.closest('[data-rq]').dataset.rq; if (S.confirm !== 'rq:' + em) { S.confirm = 'rq:' + em; render(); break; } S.confirm = null; F.deleteDoc(F.doc(FDB, 'requests', em)).then(() => toast('Odrzucono prośbę.'), writeErr); break; }
     case 'login': login(); break;
+    case 'reload': location.reload(); break;
+    case 'copy-url': { const u = location.href.split('#')[0]; try { navigator.clipboard.writeText(u).then(() => toast('Skopiowano. Wklej adres w Safari albo Chrome.'), () => toast(u)); } catch (err) { toast(u); } break; }
     case 'login-retry': S.loggingIn = false; S.loginSlow = false; login(); break;
     case 'logout': logout(); break;
     case 'account': S.sheet = { type: 'account' }; render(); break;
@@ -1738,7 +1995,7 @@ document.addEventListener('click', e => {
     case 'hide': pushUndo(m, r.item.hidden ? 'pokazanie' : 'ukrycie'); r.item.hidden = !r.item.hidden; persist('meetings', m.id); render(); break;
     case 'delete': { pushUndo(m, 'usunięcie'); r.list.splice(r.index, 1); m.trash = m.trash || []; m.trash.push({ item: r.item, parentId: r.parent ? r.parent.id : null, parentTitle: r.parent ? r.parent.title : '', index: r.index, at: Date.now() }); while (m.trash.length > 40) m.trash.shift(); persist('meetings', m.id); render(); toast('Usunięto „' + (r.item.title || 'Bez nazwy') + '”.', 'Cofnij', doUndo); break; }
     case 'add-child': { pushUndo(m, 'dodanie podpunktu'); const c = P(''); r.item.children.push(c); S.expanded.add(c.id); persist('meetings', m.id); render(); $('#f-' + c.id + '-title').focus(); break; }
-    case 'add-block': case 'add-divider': { pushUndo(m, 'dodanie'); const b = act === 'add-block' ? B('') : D('Przerywnik'); m.items.push(b); S.expanded.add(b.id); persist('meetings', m.id); render(); const f = $('#f-' + b.id + '-title'); f.focus(); f.select(); break; }
+    case 'add-block': case 'add-divider': { pushUndo(m, 'dodanie'); const b = act === 'add-block' ? B('') : D('Przerywnik'); m.items.push(b); S.expanded.add(b.id); persist('meetings', m.id); render(); const f = $('#f-' + b.id + '-title'); if (f) { f.scrollIntoView({ block: 'center', behavior: 'smooth' }); f.focus({ preventScroll: true }); f.select(); } break; }
     case 'trash-items': case 'versions': S.sheet = { type: act }; render(); break;
     case 'restore-item': { const k = Number(a.closest('[data-ti]').dataset.ti), t = m.trash[k]; pushUndo(m, 'przywrócenie'); m.trash.splice(k, 1);
       const parent = t.parentId ? m.items.find(b => b.id === t.parentId) : null, list = t.parentId ? (parent ? parent.children : m.items) : m.items;
@@ -1778,7 +2035,12 @@ document.addEventListener('input', e => {
   }
 });
 document.addEventListener('toggle', e => { const d = e.target; if (!d.matches || !d.matches('details[data-prep]')) return; S.prepOpen = S.prepOpen || new Set(); const pid = d.dataset.prep; d.open ? S.prepOpen.add(pid) : S.prepOpen.delete(pid); if (d.open) { const t = d.querySelector('textarea'); if (t) autosize(t); } }, true);
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.sheet) { S.sheet = null; render(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && (S.sheet || S.pop)) { S.sheet = null; S.pop = null; render(); } });
+/* „▶ Scena” na liście: dotknięcie otwiera najbliższe spotkanie, przytrzymanie pozwala wybrać inne. */
+let scenaHeld = false, scenaT = null;
+document.addEventListener('pointerdown', e => { const b = e.target.closest('[data-act=scena]'); if (!b || b.disabled) return; scenaHeld = false; clearTimeout(scenaT); scenaT = setTimeout(() => { scenaHeld = true; try { navigator.vibrate && navigator.vibrate(10); } catch (err) {} S.sheet = { type: 'scena-pick' }; render(); }, 480); });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(n => document.addEventListener(n, () => clearTimeout(scenaT)));
+document.addEventListener('contextmenu', e => { if (e.target.closest('[data-act=scena]')) e.preventDefault(); });
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.ainit && S.sheet && S.sheet.aid) { const n = S.ann[S.sheet.aid]; n.inits = t.checked ? uniq([...(n.inits || []), t.dataset.ainit]) : (n.inits || []).filter(k => k !== t.dataset.ainit); persist('ann', n.id); }
@@ -1790,10 +2052,12 @@ document.addEventListener('change', e => {
 /* ---------- Przeciąganie ---------- */
 let drag = null;
 document.addEventListener('pointerdown', e => {
-  const h = e.target.closest('.handle'); if (!h || S.view !== 'editor') return;
-  const li = h.closest('li.item'), list = li.parentElement;
+  const h = e.target.closest('.handle'); if (!h) return;
+  const sess = h.classList.contains('s-handle');
+  if (!sess && S.view !== 'editor') return;
+  const li = h.closest(sess ? 'li.sess' : 'li.item'); if (!li) return; const list = li.parentElement;
   e.preventDefault();
-  drag = { li, list, id: li.dataset.id, grab: e.clientY - li.getBoundingClientRect().top };
+  drag = { li, list, sess, id: sess ? li.dataset.sid : li.dataset.id, grab: e.clientY - li.getBoundingClientRect().top };
   li.classList.add('dragging'); document.body.classList.add('is-dragging');
   try { h.setPointerCapture(e.pointerId); } catch (err) {}
 });
@@ -1810,8 +2074,12 @@ document.addEventListener('pointermove', e => {
 });
 function endDrag(){
   if (!drag) return;
-  const { li, list, id } = drag; drag = null;
+  const { li, list, id, sess } = drag; drag = null;
   li.classList.remove('dragging'); li.style.transform = ''; document.body.classList.remove('is-dragging');
+  if (sess) {
+    [...list.children].forEach((x, i) => { const sm = S.meetings[x.dataset.sid]; if (sm && sm.pos !== i) { sm.pos = i; persist('meetings', sm.id); } });
+    render(); return;
+  }
   const m = cur(); if (!m) return;
   const order = [...list.children].map(x => x.dataset.id);
   const r = find(m, id); if (!r) return;
@@ -1859,12 +2127,14 @@ async function onUser(u){
   ME = { uid: u.uid, email: String(u.email || '').toLowerCase(), name: u.displayName || '' };
   loadCache();
   S.mode = 'loading'; render();
-  const read = async (col, id) => { try { const d = await F.getDoc(F.doc(FDB, col, id)); return d.exists() ? (d.data() || {}) : false; } catch (e) { return e && e.code === 'permission-denied' ? false : null; } };
+  // Sprawdzenie dostępu z ponowieniem: słaby internet nie może udawać „brak dostępu” ani „jest dostęp”.
+  const read = async (col, id) => { for (let k = 0; k < 3; k++) { try { const d = await F.getDoc(F.doc(FDB, col, id)); return d.exists() ? (d.data() || {}) : false; } catch (e) { if (e && e.code === 'permission-denied') return false; S.lastErr = (e && e.code) || 'błąd'; await new Promise(r => setTimeout(r, 700 * (k + 1))); } } return null; };
   const [adm, allow] = await Promise.all([read('admins', ME.email), read('allow', ME.email)]);
   if (!ME || ME.uid !== u.uid) return;
   IS_ADMIN = !!adm;
   if (!IS_ADMIN && allow === false) { S.mode = 'denied'; watchMyRequest(u.uid); render(); return; }
   const accKey = 'mc-access-' + ME.uid;
+  if (!IS_ADMIN && allow === null && !lsGet(accKey)) { S.mode = 'neterr'; render(); return; }
   if (allow) lsSet(accKey, JSON.stringify(allow));
   try { S.access = allow || JSON.parse(lsGet(accKey) || 'null') || {}; } catch (e) { S.access = {}; }
   S.mode = 'db'; setSync('loading');
@@ -1885,7 +2155,9 @@ async function loginInner(){
   catch (e) {
     const c = e && e.code;
     if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment') { await F.signInWithRedirect(AUTH, p); return; }
-    if (c !== 'auth/popup-closed-by-user' && c !== 'auth/cancelled-popup-request') toast('Logowanie nie powiodło się (' + (c || 'błąd') + ').');
+    if (c === 'auth/network-request-failed') toast('Brak połączenia z Google. Sprawdź internet i spróbuj jeszcze raz.');
+    else if (c === 'auth/web-storage-unsupported' || c === 'auth/internal-error') toast('Ta przeglądarka blokuje logowanie (' + c + '). Otwórz stronę w Safari albo Chrome, bez trybu prywatnego.');
+    else if (c !== 'auth/popup-closed-by-user' && c !== 'auth/cancelled-popup-request') toast('Logowanie nie powiodło się (' + (c || 'błąd') + ').');
   }
 }
 async function logout(){

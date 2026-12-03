@@ -60,23 +60,20 @@ html,body{background:var(--bg)}
 body{color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}
 button,input,textarea,select{font:inherit;color:inherit}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;gap:var(--s2);
   padding-block:var(--s3);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line)}
-.bar .sp{flex:1}
 .brand{font-family:var(--font-display);font-size:22px;font-weight:700;margin:0;letter-spacing:-.01em;white-space:nowrap}
 .wrap{max-width:760px;margin:0 auto;padding-block:var(--s4) 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:var(--s4)}
 
 .btn{text-decoration:none;min-height:44px;padding:0 var(--s4);border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
-.btn:hover:not(:disabled){border-color:var(--ink-2)}
 .btn:disabled{opacity:.4;cursor:default}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.ghost{background:transparent;border-color:transparent}
 .btn.sm{min-height:40px;padding:0 var(--s3);font-size:14px}
 .btn.danger-ghost{color:var(--danger);background:transparent}
 .btn.big{min-height:52px;font-size:17px;width:100%}
-.btn:focus-visible,.card:focus-visible,.item-head:focus-visible,.tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn:focus-visible,.card:focus-visible,.item-head:focus-visible,.tab2:focus-visible,.ib:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 .sync{font-size:13px;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-weight:400;text-align:right}
 .sync::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink-2)}
@@ -84,14 +81,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sync.s-saving::before{background:var(--accent)}
 .sync.s-offline::before,.sync.s-error::before,.sync.s-local::before{background:var(--danger)}
 
-.tabs{display:grid;grid-template-columns:1fr 1.3fr .8fr .8fr .55fr;gap:4px;padding:4px;background:var(--surface-2);border-radius:var(--r)}
-.tab{min-height:48px;border:0;border-radius:9px;background:transparent;font-weight:700;font-size:15px;cursor:pointer;color:var(--ink-2)}
-.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 
 .sec{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:var(--s2) 0 0;font-weight:700}
 .cards{display:flex;flex-direction:column;gap:var(--s2)}
 .card{display:grid;grid-template-columns:1fr auto;gap:2px var(--s3);text-align:left;padding:var(--s4);border-radius:var(--r);border:1px solid var(--line);background:var(--surface);cursor:pointer;width:100%}
-.card:hover{border-color:var(--ink-2)}
 .card-date{font-size:13px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
 .card-title{grid-column:1;font-size:18px;font-weight:700;min-width:0;overflow-wrap:anywhere}
 .card-meta{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:13px;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums}
@@ -115,14 +108,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .title-input:focus{outline:none;border-bottom-color:var(--accent)}
 .meta-row{display:flex;gap:var(--s3);flex-wrap:wrap}
 .fld{display:flex;flex-direction:column;gap:4px;min-width:0}
-.meta-row>.fld{flex:1 1 120px}
+.meta-row>.fld{flex:1 1 0;min-width:0}
+.meta-row>.fld:has(input[type=date]){flex:0 0 auto;width:10.5rem}
+.fld input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;width:100%;text-align:left;display:block}
+.fld input[type=date]::-webkit-date-and-time-value{text-align:left}
 .fld>span{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);font-weight:700}
 .fld input,.fld textarea,.fld select{min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%}
 .fld textarea{resize:none;line-height:1.45;overflow:hidden}
 .fld input:focus,.fld textarea:focus,.fld select:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
-.fld.w-num{flex:0 0 110px}
-.fld.total{flex:0 0 auto}
-.fld.total b{min-height:44px;display:flex;align-items:center;font-size:20px;font-variant-numeric:tabular-nums}
 
 .items,.children{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2)}
 .item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
@@ -141,11 +134,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .item.is-open{border-color:var(--accent)}
 .panel{display:flex;flex-direction:column;gap:var(--s3);padding:0 var(--s4) var(--s4)}
 .toolbar{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.add-row,.tools,.row{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.tools{padding-top:var(--s4);border-top:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s2)}
 
 .zjazd{display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4);border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 .zj-head{display:flex;justify-content:space-between;gap:var(--s3);align-items:flex-start}
+.zj-gear{background:rgba(127,127,127,.14);margin:-4px -4px 0 0;color:var(--ink-2)}
 .zj-title{font-family:var(--font-display);font-size:20px;font-weight:700;margin:0}
 .zj-sub{font-size:14px;color:var(--ink-2)}
 .zjazd .card{background:var(--bg)}
@@ -170,8 +163,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .search:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
 .card-snip{grid-column:1 / -1;font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
 .card-snip mark{background:var(--accent-soft);color:var(--ink);border-radius:3px;padding:0 2px}
-.arch-item{display:flex;flex-direction:column;gap:6px}
-.arch-item .btn{align-self:flex-end}
 .banner{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);flex-wrap:wrap;padding:var(--s2) var(--s3);border-radius:10px;background:var(--accent-soft);font-size:14px}
 .item-row{display:flex;align-items:stretch}
 .handle{flex:0 0 auto;width:36px;display:flex;align-items:center;justify-content:center;color:var(--ink-2);cursor:grab;touch-action:none;font-size:18px;border-radius:var(--r) 0 0 var(--r);-webkit-user-select:none;user-select:none}
@@ -179,9 +170,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .item.dragging{box-shadow:0 8px 24px rgba(0,0,0,.08);border-color:var(--accent);position:relative;z-index:3}
 body.is-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .actual{color:var(--ink-2);font-style:italic;font-size:13px}
-.gaps{grid-column:1 / -1;display:flex;gap:6px;flex-wrap:wrap}
 .tag.gap{background:var(--accent-soft);color:var(--accent)}
-.item.is-gap{border-color:var(--accent);border-style:dashed}
 .list-tools{display:flex;justify-content:flex-end;align-items:center;gap:var(--s2);margin-bottom:calc(var(--s2) * -1)}
 .list-tools .sp{flex:1}
 .seg{display:inline-flex;padding:3px;gap:3px;border-radius:12px;background:var(--surface-2)}
@@ -215,7 +204,6 @@ body.is-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .tx:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
 .tx-sum{margin:0;display:flex;justify-content:space-between;gap:var(--s2);flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
 .btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-.foot-tools{display:flex;justify-content:center;gap:var(--s2);flex-wrap:wrap}
 .avatar{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);font-weight:700;font-size:16px;cursor:pointer;flex:0 0 auto}
 .avatar:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .auth{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
@@ -245,7 +233,6 @@ fieldset.fld{border:0;padding:0;margin:0}
 .rolled-h{display:flex;align-items:center;gap:var(--s2);font-weight:700;color:var(--accent)}
 .rolled-h span{flex:1}
 .hint{margin:0;color:var(--ink-2);font-size:14px}
-.help-b{font-size:18px;color:var(--ink-2)}
 details.help{border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
 details.help summary{padding:var(--s3) var(--s4);min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 details.help>div{padding:0 var(--s4) var(--s3);color:var(--ink)}
@@ -255,26 +242,20 @@ details.help p{color:var(--ink);margin:6px 0 0}
 .people>li{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s3);border:1px solid var(--line);border-radius:var(--r)}
 .people-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);flex-wrap:wrap}
 .people small{display:block;color:var(--ink-2)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tab[data-k="sandbox"]{font-size:20px}
 .sandbox-intro{display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4);border:1px dashed var(--accent);border-radius:var(--r);background:var(--accent-soft)}
 .sandbox-intro h2{font-family:var(--font-display);margin:0;font-size:22px}
 .sandbox-intro p{margin:0}
-.tasks,.map{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:var(--s2)}
-.map{list-style:none;padding:0}
-.tasks li span,.map li span{display:block;color:var(--ink-2);font-size:15px}
-.map li{display:flex;gap:var(--s2);align-items:baseline}.map li b{flex:0 0 auto}.map li span{display:inline}
+.tasks-box{border-radius:var(--r);background:var(--card-bg);box-shadow:var(--card-shadow);padding:0 var(--s4)}
+.tasks-box summary{min-height:48px;display:flex;align-items:center;font-weight:650;cursor:pointer}
+.tasks{margin:0 0 var(--s4);padding-left:1.4em;display:flex;flex-direction:column;gap:var(--s2);color:var(--ink-2)}
 .req-note{margin:0;color:var(--ink);font-style:italic;overflow-wrap:anywhere;white-space:pre-wrap}
 .avatar{position:relative}
 .avatar.has-badge::after{content:"";position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:50%;background:var(--danger);border:2px solid var(--bg)}
 .auth-card .fld textarea{overflow:auto}
-.tab{padding:0 4px;line-height:1.15}
 .sheet .sp{flex:1}
 
 /* ---------- Wygląd iOS 26: tapeta, liquid glass, pasek na dole ---------- */
-html{background:var(--bg)}
 body{background:transparent;letter-spacing:-.005em;margin:0;min-height:100dvh}
-body::before{display:none}
 .wall{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vmax 45vmax at 0% 0%,var(--w1),transparent 70%),radial-gradient(55vmax 45vmax at 100% 45%,var(--w2),transparent 70%),radial-gradient(70vmax 50vmax at 30% 100%,var(--w3),transparent 70%),var(--bg)}
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;display:block;flex:0 0 auto}
 .gl{position:relative;isolation:isolate;background:var(--g-bg);-webkit-backdrop-filter:blur(10px) saturate(200%) brightness(1.05);backdrop-filter:blur(10px) saturate(200%) brightness(1.05);border:0;box-shadow:var(--g-edge),var(--g-drop);color:var(--ink)}
@@ -284,7 +265,6 @@ body::before{display:none}
 .topnav::before{content:"";position:absolute;inset:0 0 -14px;z-index:-1;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:linear-gradient(color-mix(in srgb,var(--bg) 72%,transparent),transparent);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);pointer-events:none}
 .topnav-in{max-width:728px;margin:0 auto;display:flex;align-items:center;gap:8px;min-width:0}
 .topnav .sp{flex:1}
-.nav-title{flex:1;min-width:0;font-weight:700;font-size:17px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;flex:0 0 auto;color:var(--ink);transition:transform .18s cubic-bezier(.3,1.4,.5,1)}
 .ib:disabled{opacity:.35;cursor:default}
 .pill{display:flex;border-radius:999px;flex:0 0 auto}
@@ -310,7 +290,8 @@ body::before{display:none}
 @keyframes enter{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 .wrap.enter-back{animation:enterb .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes enterb{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
-.big-title{font-size:clamp(28px,7.5vw,34px)!important;font-weight:800!important;letter-spacing:-.025em;line-height:1.1;margin:0}
+.big-title{font-size:clamp(28px,7.5vw,34px)!important;font-weight:800!important;letter-spacing:-.025em;line-height:1.12;margin:0;resize:none;overflow:hidden;display:block;color:var(--ink)}
+.big-title.long{font-size:clamp(24px,6.2vw,30px)!important}
 .page-title{font-size:clamp(28px,7.5vw,34px);font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:0}
 .subline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;color:var(--ink-2);margin-top:-8px}
 .dock{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:min(calc(100% - 28px),560px);display:flex;gap:10px;align-items:center}
@@ -327,7 +308,7 @@ body::before{display:none}
 .menu.up{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);right:max(14px,calc((100vw - 560px) / 2));transform-origin:bottom right;width:220px}
 @keyframes pop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
 .menu>button,.menu .mrow{font:inherit;font-size:15.5px;text-align:left;border:0;background:transparent;color:var(--ink);min-height:44px;padding:0 12px;border-radius:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%}
-.menu>button:hover{background:rgba(127,127,127,.16)}
+.menu>button:active{background:rgba(127,127,127,.16)}
 .menu>button>span:first-child{display:flex;align-items:center;gap:10px;min-width:0}
 .menu .ic{width:20px;height:20px;opacity:.85}
 .menu .sub{padding-left:42px;font-size:15px}
@@ -336,6 +317,9 @@ body::before{display:none}
 .menu .mrow{cursor:default;padding-right:6px}
 .btn.sm{min-height:44px}
 .mseg{flex:0 0 auto}
+.menu .fs-prev{margin:2px 6px 6px;padding:10px 12px;border-radius:14px;background:#000;color:#fff}
+.menu .fs-prev span{display:block;font-weight:400;line-height:1.38;overflow-wrap:anywhere}
+.menu .fs-prev small{display:block;margin-top:6px;font-size:12px;color:#8b93a3}
 .menu .msync{padding:2px 12px 6px;font-size:13px}
 .mini{font-size:13px;color:var(--ink-2);font-weight:500;white-space:nowrap}
 .mseg{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:rgba(127,127,127,.16)}
@@ -362,7 +346,7 @@ body::before{display:none}
 .fld input,.fld textarea,.fld select,.search{border-radius:14px;background:var(--surface);border-color:var(--line)}
 .fld>span,.sec{letter-spacing:0;text-transform:none;font-size:13px}
 .sec{font-size:14px;color:var(--ink-2);margin-top:4px}
-.seg,.seg2+.x{border-radius:999px}
+.seg{border-radius:999px}
 .list-tools .seg{background:var(--surface-2);border-radius:999px;padding:3px}
 .list-tools .seg .btn{border-radius:999px;border-color:transparent;background:transparent}
 .list-tools .seg .btn.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -388,7 +372,7 @@ body::before{display:none}
 .auth-card{border-radius:28px}
 .auth-warn{margin:0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--ink)!important;font-size:15px}
 .auth-err{margin:0;font-size:14px;color:var(--danger)!important}
-@media (hover:hover){.card:hover{border-color:color-mix(in srgb,var(--accent) 40%,transparent)}.ib:hover{filter:brightness(1.05)}}
+@media (hover:hover){.btn:hover:not(:disabled){border-color:var(--ink-2)}.menu>button:hover{background:rgba(127,127,127,.16)}.card:hover{border-color:color-mix(in srgb,var(--accent) 40%,transparent)}.ib:hover{filter:brightness(1.05)}}
 @media (min-width:900px){.wrap{padding-top:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -417,6 +401,7 @@ body::before{display:none}
  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
 </svg>
 <div class="wall" aria-hidden="true"></div>
@@ -426,300 +411,10 @@ body::before{display:none}
 <div id="toast" hidden></div>
 <input type="file" id="import-file" accept="application/json,.json" hidden>
 
+<script src="scena/stage.js?v=3"></script>
 <script type="module">
 import * as F from './lib/firebase-12.19.0.js';
 import { FIREBASE_CONFIG } from './config.js';
-/* ---------- Widok sceniczny (samowystarczalny: używany też w pobranym pliku) ---------- */
-const STAGE_CSS = `
-.st{position:fixed;inset:0;z-index:100;background:#000;color:#fff;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);-webkit-user-select:none;user-select:none;touch-action:manipulation;color-scheme:dark}
-.st *{box-sizing:border-box}
-.st-top{display:flex;align-items:center;gap:8px;padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}
-.st-count{display:inline-flex;align-items:center;gap:6px;padding:0 10px;font-size:17px;color:#e8eaf0;font-variant-numeric:tabular-nums}
-.st-burger{font-size:18px;color:#5fbf93}
-.st-prevline{display:block;max-width:100%;background:none;border:0;padding:0 0 10px;margin:0;color:#7d8494;font:inherit;font-size:calc(var(--fs) * .55);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-.st-plan{position:absolute;inset:0;z-index:5;background:#000;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.st-plan[hidden]{display:none}
-.st-plan-h{display:flex;align-items:baseline;gap:12px;padding:16px 20px 8px;font-size:22px}
-.st-plan-late{font-size:16px;color:#a8aebb}.st-plan-late.over{color:#ff8a7a}
-.st-plan-list{list-style:none;margin:0;padding:0 12px 12px;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.st-plan-blk{color:#5fbf93;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:14px 8px 4px}
-.st-plan-it{width:100%;display:grid;grid-template-columns:1fr;gap:10px;align-items:center;text-align:left;min-height:52px;padding:8px;border:1px solid transparent;border-radius:12px;background:none;color:#fff;font:inherit;font-size:19px;cursor:pointer}
-.st-plan-it.sub{padding-left:20px}
-.st-plan-it.div{color:#a8aebb;text-transform:uppercase;letter-spacing:.06em;font-size:15px}
-.st-plan-it.done{opacity:.45}
-.st-plan-it.now{border-color:#5fbf93;background:#0e2219}
-.st-plan-it small{display:block;color:#a8aebb;font-size:14px}
-.st-plan-t,.st-plan-m{color:#a8aebb;font-size:15px;font-variant-numeric:tabular-nums}
-.st-plan-back{margin:8px 12px 12px;min-height:64px;border-radius:14px;border:0;background:#5fbf93;color:#04140c;font:inherit;font-size:20px;font-weight:700;cursor:pointer}
-.st-clock{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
-.st-wake{width:12px;height:12px;border-radius:50%;background:#555;border:0;padding:0;margin-left:4px}
-.st-wake.on{background:#3ecf8e}.st-wake.off{background:#ff8a7a}
-.st-sp{flex:1}
-.st-btn{min-width:48px;height:48px;border-radius:12px;border:1px solid #26302b;background:#101512;color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
-.st-exit{position:relative;overflow:hidden;padding:0 14px;font-size:16px}
-.st-exit::before{content:"";position:absolute;inset:0;background:rgba(95,191,147,.35);transform:scaleX(0);transform-origin:left;transition:transform .1s}
-.st-exit.holding::before{transform:scaleX(1);transition:transform .7s linear}
-.st-exit span{position:relative}
-.st-prog{height:4px;background:#18201b;margin:0 12px;border-radius:2px;overflow:hidden}
-.st-prog i{display:block;height:100%;background:#5fbf93;transition:width .2s}
-.st-body{flex:1;overflow-y:auto;padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px));-webkit-overflow-scrolling:touch}
-.st-eyebrow{font-size:calc(var(--fs) * .6);letter-spacing:.06em;text-transform:uppercase;color:#5fbf93;font-weight:700;margin-bottom:8px;line-height:1.25}
-.st-title{font-size:calc(var(--fs) * 1.3);line-height:1.15;margin:0 0 16px;font-weight:700;overflow-wrap:anywhere}
-.st-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.st-chip{font-size:calc(var(--fs) * .62);padding:6px 12px;border-radius:999px;background:#18201b;color:#e8eaf0;font-variant-numeric:tabular-nums}
-.st-chip.lead{background:#5fbf93;color:#04140c;font-weight:700}
-.st-chip.over{background:#5a1d12;color:#ffd2c2}
-.st-say{font-size:var(--fs);line-height:1.38;white-space:pre-wrap;overflow-wrap:anywhere}
-.st-note{margin-top:24px;font-size:calc(var(--fs) * .75);line-height:1.35;color:#d2efe1;border-left:4px solid #5fbf93;padding:6px 0 6px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.st-note b{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#5fbf93;margin-bottom:4px}
-.st-empty{font-size:calc(var(--fs) * .7);color:#7d8494}
-.st-center{min-height:100%;display:flex;flex-direction:column;justify-content:center}
-.st-div .st-title{font-size:calc(var(--fs) * 1.6);color:#5fbf93;text-transform:uppercase;letter-spacing:.04em}
-.st-sub{font-size:calc(var(--fs) * .65);color:#a8aebb;line-height:1.4}
-.st-nav{display:grid;grid-template-columns:1fr 2fr;gap:8px;padding:8px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px))}
-.st-prev,.st-next{min-height:80px;border-radius:16px;border:1px solid #26302b;background:#101512;color:#fff;font:inherit;font-weight:700;cursor:pointer;min-width:0}
-.st-prev{font-size:34px}
-.st-next{background:#5fbf93;color:#04140c;border-color:#5fbf93;text-align:left;padding:10px 16px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:20px}
-.st-next small{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-.st-next span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.st-prev:disabled,.st-next:disabled{opacity:.3;cursor:default}
-.st button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.st-msg{position:absolute;left:12px;right:12px;bottom:calc(110px + env(safe-area-inset-bottom,0px));background:#18201b;color:#fff;border:1px solid #26302b;border-radius:12px;padding:12px 14px;font-size:16px;text-align:center}
-.st-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 12px 8px;padding:4px;border-radius:14px;background:#101512}
-.st-modes button{min-height:48px;border:0;border-radius:10px;background:none;color:#a8aebb;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
-.st-modes button[aria-pressed="true"]{background:#5fbf93;color:#04140c}
-.st-textmode .st-body{padding-bottom:45vh}
-.st-tx{font-size:calc(var(--fs) * .8);line-height:1.4}
-.st-tx-head{padding-bottom:8px}
-.st-tx-title{font-size:calc(var(--fs) * 1.05);margin:0 0 4px}
-.st-tx-blk{font-size:calc(var(--fs) * .6);letter-spacing:.06em;text-transform:uppercase;color:#5fbf93;margin:28px 0 6px}
-.st-tx-it{padding:10px 12px;margin:0 -12px;border-left:4px solid transparent;border-radius:6px;scroll-margin-top:16px;cursor:pointer}
-.st-tx-solo{margin-top:22px}
-.st-tx-solo .st-tx-name b{color:#5fbf93;text-transform:uppercase;letter-spacing:.05em;font-size:.8em}
-.st-tx-it.now{border-left-color:#5fbf93;background:#0e2219}
-.st-tx-it.done{opacity:.4}
-.st-tx-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
-.st-tx-name b{font-weight:700}
-.st-tx-lead{font-size:.7em;font-weight:700;padding:2px 10px;border-radius:999px;background:#5fbf93;color:#04140c}
-.st-tx-min{font-size:.7em;color:#a8aebb;font-variant-numeric:tabular-nums}
-.st-tx-meta{display:inline-flex;gap:10px;align-items:baseline;margin-left:10px}
-.st-tx-say{margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
-.st-tx-note{margin-top:4px;font-size:.85em;color:#a9dcc3;white-space:pre-wrap;overflow-wrap:anywhere}
-.st-tx-div{margin-top:28px;text-align:center;color:#5fbf93;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-.st-tx-end{margin-top:28px;padding:10px 0;color:#7d8494;text-align:center;scroll-margin-top:16px}
-.st-tx-head.now,.st-tx-end.now{opacity:1}
-@media (prefers-reduced-motion:reduce){.st-exit.holding::before,.st-prog i{transition:none}}
-`;
-
-function mountStage(root, meeting, opts){
-  opts = opts || {};
-  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
-  var num = function(v){ var n = Number(v); return v === '' || v == null || isNaN(n) ? 0 : n; };
-  var toClock = function(mins){ var h = Math.floor(mins / 60) % 24, m = Math.round(mins % 60); return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0'); };
-  var startMin = null;
-  if (meeting.start && /^\d{1,2}:\d{2}$/.test(meeting.start)) { var p = meeting.start.split(':'); startMin = Number(p[0]) * 60 + Number(p[1]); }
-
-  var slides = [], cursor = 0, total = 0;
-  (meeting.items || []).forEach(function(b){
-    if (b.hidden) return;
-    var kids = (b.children || []).filter(function(c){ return !c.hidden; });
-    var bMin = (b.minutes !== null && b.minutes !== '' && b.minutes != null) ? num(b.minutes) : kids.reduce(function(s, c){ return s + num(c.minutes); }, 0);
-    var plan = startMin != null ? toClock(startMin + cursor) : '', at = cursor, sub = cursor;
-    cursor += bMin;
-    if (b.kind === 'divider') { slides.push({t:'div', id:b.id, title:b.title, leader:b.leader, minutes:bMin, plan:plan, at:at}); return; }
-    if (b.say || b.note || !kids.length) slides.push({t:'item', id:b.id, eyebrow:'', title:b.title, leader:b.leader, minutes:bMin, say:b.say, note:b.note, plan:plan, at:at, block:b.title});
-    kids.forEach(function(c, i){ slides.push({t:'item', id:c.id, blockId:b.id, eyebrow:b.title, block:b.title, title:c.title, leader:c.leader || b.leader, minutes:num(c.minutes), say:c.say, note:c.note, plan: i === 0 && !(b.say || b.note) ? plan : '', at:sub}); sub += num(c.minutes); });
-  });
-  total = cursor;
-  slides.unshift({t:'start'});
-  slides.push({t:'end'});
-
-  var fs = 30;
-  try { var saved = Number(localStorage.getItem('mc-stage-fs')); if (saved >= 20 && saved <= 60) fs = saved; } catch (e) {}
-  var idx = 0;
-  if (opts.startId) { for (var q = 0; q < slides.length; q++) { if (slides[q].id === opts.startId || slides[q].blockId === opts.startId) { idx = q; break; } } }
-  var slideStart = Date.now(), lock = null, wakeOn = null, msgT = null, holdT = null, tick = null;
-  var mode = opts.mode;
-  if (mode !== 'text' && mode !== 'slide') { try { mode = localStorage.getItem('mc-stage-mode'); } catch (e) {} }
-  if (mode !== 'text') mode = 'slide';
-
-  root.innerHTML =
-    '<div class="st" style="--fs:' + fs + 'px" role="application" aria-label="Widok sceniczny">' +
-      '<div class="st-top">' +
-        '<button class="st-btn st-count" type="button" aria-label="Pokaż cały plan"><span class="st-burger">☰</span><span class="st-count-n" aria-live="polite"></span></button>' +
-        '<span class="st-clock"></span>' +
-        '<button class="st-wake" type="button" aria-label="Stan blokady wygaszania ekranu"></button>' +
-        '<span class="st-sp"></span>' +
-        '<button class="st-btn" type="button" data-s="smaller" aria-label="Mniejszy tekst">A−</button>' +
-        '<button class="st-btn" type="button" data-s="bigger" aria-label="Większy tekst">A+</button>' +
-        (opts.standalone ? '' : '<button class="st-btn st-exit" type="button" aria-label="Przytrzymaj, aby wyjść ze sceny"><span>Wyjdź</span></button>') +
-      '</div>' +
-      '<div class="st-prog"><i></i></div>' +
-      '<div class="st-body"></div>' +
-      '<div class="st-plan" hidden role="dialog" aria-label="Cały plan"><div class="st-plan-h"><b>Cały plan</b><span class="st-plan-late"></span></div>' +
-        '<div class="st-modes" role="group" aria-label="Widok sceny"><button type="button" data-m="slide">Jeden punkt</button><button type="button" data-m="text">Cały tekst</button></div><ol class="st-plan-list"></ol>' +
-        '<button class="st-plan-back" type="button">Wróć do bieżącego punktu</button></div>' +
-      '<div class="st-nav">' +
-        '<button class="st-prev" type="button" aria-label="Poprzedni punkt">‹</button>' +
-        '<button class="st-next" type="button"><small>Dalej</small><span></span></button>' +
-      '</div>' +
-    '</div>';
-
-  var el = root.querySelector('.st'), body = el.querySelector('.st-body'), prev = el.querySelector('.st-prev'), next = el.querySelector('.st-next');
-  var countEl = el.querySelector('.st-count-n'), planBtn = el.querySelector('.st-count'), planEl = el.querySelector('.st-plan'), planList = el.querySelector('.st-plan-list'), clockEl = el.querySelector('.st-clock'), prog = el.querySelector('.st-prog i'), wakeEl = el.querySelector('.st-wake');
-
-  function fmtDur(ms){ var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
-  function titleOf(s){ if (!s) return ''; if (s.t === 'start') return 'Start'; if (s.t === 'end') return 'Koniec planu'; return s.title || 'Bez nazwy'; }
-
-  function slideHtml(s){
-    if (s.t === 'start') {
-      return '<div class="st-center"><div class="st-eyebrow">' + esc(meeting.initiativeName || '') + (meeting.date ? ' · ' + esc(meeting.date.split('-').reverse().join('.')) : '') + '</div>' +
-        '<h1 class="st-title">' + esc(meeting.title || 'Spotkanie') + '</h1>' +
-        '<div class="st-sub">' + (slides.length - 2) + ' ' + (function(n){ var a = n % 10, b = n % 100; return n === 1 ? 'punkt' : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 'punkty' : 'punktów'; })(slides.length - 2) + '</div>' +
-        (meeting.mc ? '<div class="st-sub">MC: ' + esc(meeting.mc) + '</div>' : '') +
-        (opts.exported ? '<div class="st-sub" style="margin-top:16px">Kopia z ' + esc(opts.exported) + '. Zmiany wprowadzone później tu nie występują.</div>' : '') +
-        '</div>';
-    }
-    if (s.t === 'end') return '<div class="st-center"><h1 class="st-title">Koniec planu</h1><div class="st-sub">' + (opts.standalone ? 'To był ostatni punkt.' : 'Przytrzymaj „Wyjdź”, aby wrócić do edytora.') + '</div></div>';
-    var chips = '';
-    if (s.leader) chips += '<span class="st-chip lead">' + esc(s.leader) + '</span>';
-    if (s.t === 'div') return '<div class="st-center st-div"><h1 class="st-title">' + esc(s.title) + '</h1><div class="st-chips">' + chips + '</div></div>';
-    var pv = slides[idx - 1];
-    return (pv && pv.t !== 'start' ? '<button type="button" class="st-prevline" aria-label="Wróć do poprzedniego punktu">było: ' + esc(titleOf(pv)) + '</button>' : '') + (s.eyebrow ? '<div class="st-eyebrow">' + esc(s.eyebrow) + '</div>' : '') +
-      '<h1 class="st-title">' + esc(s.title || 'Bez nazwy') + '</h1>' +
-      '<div class="st-chips">' + chips + '</div>' +
-      (s.say ? '<div class="st-say">' + esc(s.say) + '</div>' : (s.note ? '' : '<div class="st-empty">Brak notatki do tego punktu.</div>')) +
-      (s.note ? '<div class="st-note"><b>Dla Ciebie</b>' + esc(s.note) + '</div>' : '');
-  }
-
-  function textHtml(){
-    var h = '<div class="st-tx">', lastBlock = null;
-    slides.forEach(function(s, i){
-      if (s.t === 'start') { h += '<div class="st-tx-head" data-i="' + i + '"><div class="st-eyebrow">' + esc(meeting.initiativeName || '') + (meeting.date ? ' · ' + esc(meeting.date.split('-').reverse().join('.')) : '') + '</div><h1 class="st-tx-title">' + esc(meeting.title || 'Spotkanie') + '</h1>' + (meeting.mc ? '<div class="st-sub">MC: ' + esc(meeting.mc) + '</div>' : '') + (opts.exported ? '<div class="st-sub">Kopia z ' + esc(opts.exported) + '</div>' : '') + '</div>'; return; }
-      if (s.t === 'end') { h += '<div class="st-tx-end" data-i="' + i + '">Koniec planu</div>'; return; }
-      if (s.blockId && s.blockId !== lastBlock) h += '<h2 class="st-tx-blk">' + esc(s.block || '') + '</h2>';
-      lastBlock = s.blockId || s.id;
-      var meta = (s.leader ? '<span class="st-tx-lead">' + esc(s.leader) + '</span>' : '');
-      if (s.t === 'div') { h += '<div class="st-tx-it st-tx-div" data-i="' + i + '"><span>' + esc(s.title || '') + '</span>' + (meta ? '<span class="st-tx-meta">' + meta + '</span>' : '') + '</div>'; return; }
-      h += '<div class="st-tx-it' + (s.blockId ? '' : ' st-tx-solo') + '" data-i="' + i + '"><div class="st-tx-name"><b>' + esc(s.title || 'Bez nazwy') + '</b>' + meta + '</div>' +
-        (s.say ? '<div class="st-tx-say">' + esc(s.say) + '</div>' : '') + (s.note ? '<div class="st-tx-note">' + esc(s.note) + '</div>' : '') + '</div>';
-    });
-    return h + '</div>';
-  }
-  function markText(scroll){
-    var its = body.querySelectorAll('[data-i]');
-    for (var k = 0; k < its.length; k++) { var n = Number(its[k].getAttribute('data-i')); its[k].classList.toggle('now', n === idx); its[k].classList.toggle('done', n < idx); }
-    if (scroll) { var c = body.querySelector('.now'); if (c) { var red = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; try { c.scrollIntoView({ block: 'start', behavior: red || scroll === 'jump' ? 'auto' : 'smooth' }); } catch (e) { c.scrollIntoView(true); } } }
-  }
-  function setMode(m){
-    mode = m; try { localStorage.setItem('mc-stage-mode', m); } catch (e) {}
-    el.classList.toggle('st-textmode', m === 'text');
-    var bs = el.querySelectorAll('.st-modes button'); for (var k = 0; k < bs.length; k++) bs[k].setAttribute('aria-pressed', String(bs[k].getAttribute('data-m') === m));
-    body.innerHTML = ''; show('jump');
-  }
-  function show(how){
-    var s = slides[idx];
-    if (mode === 'text') { if (!body.querySelector('.st-tx')) body.innerHTML = textHtml(); markText(how || true); }
-    else { body.innerHTML = slideHtml(s); body.scrollTop = 0; }
-    countEl.textContent = (s.t === 'start' || s.t === 'end') ? 'Plan' : idx + '/' + (slides.length - 2);
-    var pl = body.querySelector('.st-prevline'); if (pl) pl.addEventListener('click', function(){ go(-1); });
-    prog.style.width = (idx / (slides.length - 1) * 100) + '%';
-    prev.disabled = idx === 0;
-    next.disabled = idx === slides.length - 1;
-    next.querySelector('span').textContent = idx === slides.length - 1 ? '' : titleOf(slides[idx + 1]);
-    slideStart = Date.now();
-    update();
-  }
-  function late(){
-    // Ile minut po (+) lub przed (−) planem jest bieżący punkt, gdy znamy godzinę startu.
-    var s = slides[idx]; if (startMin == null || !s || s.at == null) return null;
-    var now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
-    var d = Math.round(nowMin - (startMin + s.at) - (Date.now() - slideStart) / 60000);
-    return !total || Math.abs(d) > 120 ? null : d;
-  }
-  function openPlan(){
-    var h = '', lastBlock = null, lastClock = '';
-    slides.forEach(function(s, i){
-      if (s.t === 'start' || s.t === 'end') return;
-      if (s.blockId && s.blockId !== lastBlock) h += '<li class="st-plan-blk">' + esc(s.block || '') + '</li>';
-      lastBlock = s.blockId || (s.t === 'div' ? null : s.id);
-      var clock = startMin != null && s.at != null && total ? toClock(startMin + s.at) : '';
-      if (clock === lastClock) clock = ''; else lastClock = clock;
-      h += '<li><button type="button" data-i="' + i + '" class="st-plan-it' + (s.blockId ? ' sub' : '') + (s.t === 'div' ? ' div' : '') + (i === idx ? ' now' : i < idx ? ' done' : '') + '">' +
-        '<span class="st-plan-n">' + esc(titleOf(s)) + (s.leader ? '<small>' + esc(s.leader) + '</small>' : '') + '</span></button></li>';
-    });
-    planList.innerHTML = h;
-    planEl.hidden = false;
-    var cur = planList.querySelector('.now'); if (cur) cur.scrollIntoView({ block: 'center' });
-  }
-  function closePlan(){ planEl.hidden = true; }
-  planBtn.addEventListener('click', function(){ planEl.hidden ? openPlan() : closePlan(); });
-  el.querySelector('.st-plan-back').addEventListener('click', closePlan);
-  el.querySelector('.st-modes').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if (!b) return; closePlan(); if (b.getAttribute('data-m') !== mode) setMode(b.getAttribute('data-m')); });
-  body.addEventListener('click', function(e){ if (mode !== 'text') return; var b = e.target.closest('[data-i]'); if (!b) return; var n = Number(b.getAttribute('data-i')); if (n !== idx) { record(); idx = n; show(); if (opts.onIndex) opts.onIndex(idx); } });
-  planList.addEventListener('click', function(e){ var b = e.target.closest('[data-i]'); if (!b) return; var n = Number(b.dataset.i); closePlan(); if (n !== idx) { record(); idx = n; show(); if (opts.onIndex) opts.onIndex(idx); } });
-  var times = {};
-  function record(){ var s = slides[idx]; if (s && s.id) { var sec = Math.round((Date.now() - slideStart) / 1000); if (sec >= 3) times[s.id] = (times[s.id] || 0) + sec; } }
-  function go(d){ var n = idx + d; if (n < 0 || n >= slides.length) return; record(); idx = n; show(); if (opts.onIndex) opts.onIndex(idx); }
-  function update(){
-    var now = new Date();
-    clockEl.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-  }
-  function setFs(v){ fs = Math.min(60, Math.max(20, v)); el.style.setProperty('--fs', fs + 'px'); try { localStorage.setItem('mc-stage-fs', String(fs)); } catch (e) {} }
-  function msg(t){ var m = el.querySelector('.st-msg'); if (!m) { m = document.createElement('div'); m.className = 'st-msg'; m.setAttribute('role', 'status'); el.appendChild(m); } m.textContent = t; m.hidden = false; clearTimeout(msgT); msgT = setTimeout(function(){ m.hidden = true; }, 3500); }
-  function setWake(on, silent){ wakeOn = on; wakeEl.className = 'st-wake ' + (on ? 'on' : 'off'); if (!silent && !on) msg('Ten widok nie może zablokować wygaszania. Wydłuż czas blokady ekranu w telefonie.'); }
-  function reqLock(silent){
-    try {
-      if (!navigator.wakeLock) { setWake(false, silent); return; }
-      navigator.wakeLock.request('screen').then(function(l){ lock = l; setWake(true); l.addEventListener('release', function(){ if (lock === l) { lock = null; setWake(false, true); } }); }).catch(function(){ setWake(false, silent); });
-    } catch (e) { setWake(false, silent); }
-  }
-  function onVis(){ if (document.visibilityState === 'visible' && !lock) reqLock(true); }
-  function onKey(e){
-    if (!planEl.hidden) { if (e.key === 'Escape' || e.key === 'p') { e.preventDefault(); closePlan(); } return; }
-    if (e.key === 'p') { openPlan(); return; }
-    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
-    else if (e.key === 'Escape' && !opts.standalone) exit();
-  }
-  var tx = null, ty = null;
-  function ts(e){ var t = e.touches[0]; tx = t.clientX; ty = t.clientY; }
-  function te(e){ if (tx == null) return; var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; tx = null; if (Math.abs(dx) > 60 && Math.abs(dy) < 50) go(dx < 0 ? 1 : -1); }
-
-  prev.addEventListener('click', function(){ go(-1); });
-  next.addEventListener('click', function(){ go(1); });
-  el.querySelector('[data-s="smaller"]').addEventListener('click', function(){ setFs(fs - 2); });
-  el.querySelector('[data-s="bigger"]').addEventListener('click', function(){ setFs(fs + 2); });
-  wakeEl.addEventListener('click', function(){ msg(wakeOn ? 'Ekran nie zgaśnie, dopóki ten widok jest otwarty.' : 'Ekran może zgasnąć. Wydłuż czas blokady ekranu w ustawieniach telefonu.'); });
-  body.addEventListener('touchstart', ts, {passive:true});
-  body.addEventListener('touchend', te, {passive:true});
-  document.addEventListener('keydown', onKey);
-  document.addEventListener('visibilitychange', onVis);
-
-  var exitBtn = el.querySelector('.st-exit');
-  function exit(){ record(); cleanup(); if (opts.onExit) opts.onExit(idx, times); }
-  if (exitBtn) {
-    var endHold = function(){ clearTimeout(holdT); exitBtn.classList.remove('holding'); };
-    exitBtn.addEventListener('pointerdown', function(){ exitBtn.classList.add('holding'); holdT = setTimeout(exit, 700); });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function(n){ exitBtn.addEventListener(n, endHold); });
-    exitBtn.addEventListener('click', function(){ if (!exitBtn.classList.contains('holding')) msg('Przytrzymaj przycisk, aby wyjść.'); });
-    exitBtn.addEventListener('keydown', function(e){ if (e.key === 'Enter') exit(); });
-  }
-  function cleanup(){
-    clearInterval(tick); clearTimeout(msgT); clearTimeout(holdT);
-    document.removeEventListener('keydown', onKey);
-    document.removeEventListener('visibilitychange', onVis);
-    try { if (lock) lock.release(); } catch (e) {}
-    lock = null; root.innerHTML = '';
-  }
-  tick = setInterval(update, 1000);
-  reqLock(false);
-  el.classList.toggle('st-textmode', mode === 'text');
-  (function(){ var bs = el.querySelectorAll('.st-modes button'); for (var k = 0; k < bs.length; k++) bs[k].setAttribute('aria-pressed', String(bs[k].getAttribute('data-m') === mode)); })();
-  show('jump');
-  return cleanup;
-}
-
 /* ---------- Aplikacja ---------- */
 { const st = document.createElement('style'); st.textContent = STAGE_CSS; document.head.appendChild(st); }
 const $ = (s, r = document) => r.querySelector(s);
@@ -737,7 +432,6 @@ function fmtDate(s){ if (!s) return 'bez daty'; const [y, m, d] = s.split('-').m
 function shortDate(s){ if (!s) return ''; const [, m, d] = s.split('-'); return d + '.' + m; }
 function fmtStamp(t){ const d = new Date(t); return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 function pl(n, a, b, c){ const n10 = n % 10, n100 = n % 100; if (n === 1) return a; if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return b; return c; }
-const num = v => { const n = Number(v); return v === '' || v == null || isNaN(n) ? 0 : n; };
 const hasMin = v => v !== null && v !== '' && v !== undefined;
 
 const P = (title, o = {}) => ({ id: rid(), kind: 'point', title, leader: '', minutes: null, say: '', note: '', hidden: false, ...o });
@@ -886,7 +580,6 @@ function applyText(mid, text, final){
   if (S.txUndo !== mid) { pushUndo(m, 'edycja tekstu'); S.txUndo = final ? null : mid; }
   m.items = next;
   persist('meetings', m.id);
-  const tot = $('#m-total'); if (tot) tot.textContent = totalMin(m) + ' min';
   const sm = $('#tx-sum'); if (sm) sm.textContent = txSummary(m);
   const ub = $('[data-act=undo]'); if (ub) ub.disabled = false;
 }
@@ -1006,9 +699,6 @@ function syncHtml(){ return `<span class="sync s-${S.sync}" role="status">${SYNC
 function renderSync(){ document.querySelectorAll('.sync').forEach(e => { e.className = 'sync s-' + S.sync; e.textContent = SYNC_LABEL[S.sync] || ''; }); }
 
 /* ---------- Pomocnicze ---------- */
-function totalMin(m){
-  return (m.items || []).filter(b => !b.hidden).reduce((s, b) => s + (hasMin(b.minutes) ? num(b.minutes) : (b.children || []).filter(c => !c.hidden).reduce((a, c) => a + num(c.minutes), 0)), 0);
-}
 function names(){
   const set = new Set();
   Object.values(S.meetings).forEach(m => { (m.mc || '').split(',').forEach(n => n.trim() && set.add(n.trim())); (m.items || []).forEach(function w(it){ if (it.leader) set.add(it.leader.trim()); (it.children || []).forEach(w); }); });
@@ -1082,10 +772,9 @@ function afterRender(){
   const w = document.querySelector('#app .wrap');
   if (w && key !== lastKey && lastKey) w.classList.add(depth < lastDepth ? 'enter-back' : 'enter');
   lastKey = key; lastDepth = depth;
-  const seg = document.querySelector('.seg2'), lens = seg && seg.querySelector('.lens'), on = seg && seg.querySelector('.tab2.on');
-  if (lens && on) {
-    if (S.lensFrom) { lens.style.transition = 'none'; lens.style.left = S.lensFrom[0] + 'px'; lens.style.width = S.lensFrom[1] + 'px'; void lens.offsetWidth; lens.style.transition = ''; }
-    lens.style.left = on.offsetLeft + 'px'; lens.style.width = on.offsetWidth + 'px'; S.lensFrom = null;
+  const seg = document.querySelector('.seg2'), on = seg && seg.querySelector('.tab2.on');
+  if (on) {
+    placeLens(S.lensFrom); S.lensFrom = null;
     const sw = seg.parentElement;
     if (sw) {
       const edges = () => { S.segX = sw.scrollLeft; sw.classList.toggle('fade-r', sw.scrollLeft + sw.clientWidth < sw.scrollWidth - 2); sw.classList.toggle('fade-l', sw.scrollLeft > 2); };
@@ -1096,7 +785,20 @@ function afterRender(){
   }
   const q = document.querySelector('.srch input'); if (q && S.focusSearch) { S.focusSearch = false; q.focus(); }
 }
-window.addEventListener('resize', () => { const seg = document.querySelector('.seg2'), lens = seg && seg.querySelector('.lens'), on = seg && seg.querySelector('.tab2.on'); if (lens && on) { lens.style.transition = 'none'; lens.style.left = on.offsetLeft + 'px'; lens.style.width = on.offsetWidth + 'px'; } });
+// Soczewka zakładek: przesuwa się z animacją tylko przy zmianie zakładki (from = [left, width] poprzedniej),
+// przy każdym innym odświeżeniu widoku staje od razu na miejscu.
+// Wielkość tekstu na scenie (px), ta sama wartość, którą czyta scena/stage.js.
+function stageFs(){ const v = Number(lsGet('mc-stage-fs')); return v >= 20 && v <= 60 ? v : 30; }
+function placeLens(from){
+  const seg = document.querySelector('.seg2'), lens = seg && seg.querySelector('.lens'), on = seg && seg.querySelector('.tab2.on');
+  if (!lens || !on) return;
+  lens.style.transition = 'none';
+  if (from) { lens.style.left = from[0] + 'px'; lens.style.width = from[1] + 'px'; }
+  else { lens.style.left = on.offsetLeft + 'px'; lens.style.width = on.offsetWidth + 'px'; }
+  void lens.offsetWidth; lens.style.transition = '';
+  if (from) { lens.style.left = on.offsetLeft + 'px'; lens.style.width = on.offsetWidth + 'px'; }
+}
+window.addEventListener('resize', () => placeLens(null));
 function nextMeeting(tab){
   const ms = Object.values(S.meetings).filter(m => m.initiative === tab && !m.deletedAt);
   if (!ms.length) return null;
@@ -1160,7 +862,7 @@ function popHtml(){
       <hr><button type="button" class="danger" data-act="del-meeting"><span>${I('trash')}Przenieś do kosza</span></button></div>`;
   }
   if (S.pop === 'list') {
-    let fs = 30; try { const v = Number(localStorage.getItem('mc-stage-fs')); if (v >= 20 && v <= 60) fs = v; } catch (e) {}
+    const fs = stageFs();
     const th = lsGet('mc-theme') || 'auto';
     const nTrash = Object.values(S.meetings).filter(x => x.deletedAt).length + Object.values(S.zjazdy).filter(x => x.deletedAt).length + Object.values(S.games).filter(x => x.deletedAt).length + Object.values(S.ann).filter(x => x.deletedAt).length;
     const nReq = IS_ADMIN ? Object.keys(S.requests || {}).length : 0;
@@ -1170,6 +872,7 @@ function popHtml(){
       <div class="msync">${syncHtml()}</div>
       <hr>
       <div class="mrow"><span>Tekst sceny</span><span class="mseg"><button type="button" data-act="fs" data-d="-2" aria-label="Mniejszy tekst sceny">A−</button><b>${fs}</b><button type="button" data-act="fs" data-d="2" aria-label="Większy tekst sceny">A+</button></span></div>
+      <div class="fs-prev" aria-hidden="true"><span style="font-size:${fs}px">Witamy wszystkich!</span><small>tak będzie wyglądał tekst na scenie</small></div>
       <div class="mrow"><span>Wygląd</span><span class="mseg">${[['auto', 'Auto'], ['light', 'Jasny'], ['dark', 'Ciemny']].map(([k, v]) => `<button type="button" data-act="theme" data-v="${k}" aria-pressed="${th === k}">${v}</button>`).join('')}</span></div>
       ${IS_ADMIN || S.mode === 'local' ? `<button type="button" data-act="backup"><span>${I('save')}Kopia zapasowa (JSON)</span></button>` : ''}
       <hr>
@@ -1209,31 +912,19 @@ function isMineSandbox(m){ return m.initiative === 'sandbox' && (!ME || (m.membe
 function sandboxHtml(){
   const ms = Object.values(S.meetings).filter(m => m.initiative === 'sandbox' && !m.deletedAt).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   const mine = ms.filter(isMineSandbox);
-  const step = (t, d) => `<li><b>${t}</b><span>${d}</span></li>`;
+  const step = t => `<li>${t}</li>`;
   return `<section class="sandbox-intro"><h2>🧪 Piaskownica</h2>
-      <p>Wspólne miejsce do nauki i zabawy. Każdy z dostępem może tu tworzyć spotkania, widzi ćwiczenia innych i może je razem z nimi zmieniać. Nic stąd nie trafia do archiwum ani do statystyk gier.</p>
-      <div class="row" style="justify-content:flex-start"><button type="button" class="btn primary" data-act="sandbox-demo">Gotowy przykład</button><button type="button" class="btn" data-act="new" data-k="sandbox">+ Nowe spotkanie</button></div>
-      <p class="hint">„Gotowy przykład” od razu tworzy wypełniony plan, na którym przejdziesz zadania poniżej. „+ Nowe spotkanie” działa jak w zakładkach: wybierasz szablon, pusty plan albo kopię innego spotkania.</p></section>
-    <h2 class="sec">Ćwiczenia wszystkich</h2>
+      <p>Miejsce do ćwiczeń, wspólne dla wszystkich. Nic stąd nie trafia do archiwum.</p>
+      <div class="row" style="justify-content:flex-start"><button type="button" class="btn primary" data-act="sandbox-demo">Gotowy przykład</button><button type="button" class="btn" data-act="new" data-k="sandbox">+ Nowe spotkanie</button></div></section>
     ${ms.length ? `<div class="cards">${ms.map(cardHtml).join('')}</div>
-      ${mine.length ? `<div class="row"><button type="button" class="btn sm danger-ghost" data-act="sandbox-clear">${S.confirm === 'sandbox' ? 'Na pewno? Do kosza' : 'Usuń moje ćwiczenia (' + mine.length + ')'}</button></div>` : ''}` : '<p class="empty">Jeszcze nic tu nie ma. Zacznij od przykładowego spotkania.</p>'}
-    <h2 class="sec">Spróbuj po kolei</h2>
-    <ol class="tasks">
-      ${step('Otwórz przykładowe spotkanie', 'Dotknij punktu, żeby zobaczyć pola: kto prowadzi, „Do powiedzenia” i „Uwaga dla MC”.')}
-      ${step('Zmień kolejność', 'Przeciągnij punkt za ≡ po lewej.')}
-      ${step('Usuń i cofnij', 'Usuń punkt, a potem dotknij strzałki ↶ na górze albo „Cofnij” w dymku na dole.')}
-      ${step('Ukryj punkt', '„Ukryj” zostawia punkt w planie, ale nie pokazuje go na scenie.')}
-      ${step('Wstaw grę', 'Otwórz punkt „Gra” i dotknij „🎳 Wstaw grę”. Spróbuj „🎲 Losuj”.')}
-      ${step('Poprowadź ze sceny', 'Dotknij „Scena”. Przejdź „Dalej”, otwórz ☰ z całym planem, zmień tekst A+ i wyjdź, przytrzymując „Wyjdź”.')}
-      ${step('Wyślij link sceny', 'W spotkaniu ⋯ → Udostępnij → „Wyślij link sceny”. Otwórz go w innej przeglądarce.')}
-    </ol>
-    <h2 class="sec">Gdzie co jest?</h2>
-    <ul class="map">
-      <li><b>Beloved, Source Youth, SUM</b><span>prawdziwe spotkania. Na SUM najpierw zjazd, w nim sesje.</span></li>
-      <li><b>🧪</b><span>ta piaskownica, wspólna dla wszystkich.</span></li>
-      <li><b>⋯ na górze</b><span>Profil${IS_ADMIN ? ' (osoby z dostępem, prośby)' : ''}, Pomoc, tekst sceny, wygląd, Baza gier${canAnn() ? ' i ogłoszeń' : ''}, Archiwum i Kosz (usunięte leżą tam 30 dni).</span></li>
-      <li><b>Lupa</b><span>szuka w zakładce, też w archiwum.</span></li>
-    </ul>`;
+      ${mine.length ? `<div class="row"><button type="button" class="btn sm danger-ghost" data-act="sandbox-clear">${S.confirm === 'sandbox' ? 'Na pewno? Do kosza' : 'Usuń moje ćwiczenia (' + mine.length + ')'}</button></div>` : ''}` : ''}
+    <details class="tasks-box"><summary>Co przećwiczyć?</summary><ol class="tasks">
+      ${step('Przeciągnij punkt za ≡, żeby zmienić kolejność.')}
+      ${step('Usuń punkt i cofnij strzałką ↶.')}
+      ${step('Wstaw grę: punkt „Gra” → „🎳 Wstaw grę”.')}
+      ${step('Włącz Scenę, przejdź „Dalej”, wyjdź przytrzymując „Wyjdź”.')}
+      ${step('Wyślij link sceny: ⋯ → Udostępnij.')}
+    </ol></details>`;
 }
 function sandboxDemo(){
   const items = [
@@ -1292,22 +983,20 @@ function archiveResults(init){
   return (S.showPast ? past : past.slice(0, 5)).map(m => archItem(m)).join('') +
     (past.length > 5 && !S.showPast ? `<button type="button" class="btn ghost sm" data-act="show-past">Pokaż całe archiwum (${past.length})</button>` : '');
 }
-function archiveHtml(init){
-  return `<h2 class="sec">${init === 'sum' ? 'Szukaj w sesjach' : 'Archiwum'}</h2>
-    <input type="search" class="search" id="q-${init}" data-q="${init}" value="${esc(S.q || '')}" placeholder="Szukaj w tytułach, imionach i notatkach" aria-label="Szukaj w spotkaniach">
-    <div class="cards" id="arch-results">${archiveResults(init)}</div>`;
-}
 function sumHtml(){
   const zs = Object.values(S.zjazdy).filter(z => !z.deletedAt).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   return `${canCreate('sum') ? '' : NO_CREATE}
     ${zs.length ? zs.map(zjazdHtml).join('') : `<p class="empty">${S.mode === 'db' && !S.loaded ? 'Wczytuję zjazdy…' : 'SUM ma 5 zjazdów w roku, a każdy około 7 sesji. Dotknij + na dole, żeby dodać zjazd, potem jego sesje i MC do każdej.'}</p>`}`;
 }
+// Daty zjazdu pomijamy, gdy są już w nazwie (np. „SUM 27–29.11” i „27-29.11”).
+const digits = t => String(t || '').replace(/\D/g, '');
+const datesInTitle = z => !!digits(z.dates) && digits(z.title).includes(digits(z.dates));
 function zjazdHtml(z){
   const ss = sessionsOf(z.id), open = S.expanded.has(z.id);
   return `<section class="zjazd" data-zid="${z.id}">
     <div class="zj-head"><div><h2 class="zj-title">${esc(z.title || 'Zjazd')}</h2>
-      <div class="zj-sub">${[z.dates, z.team ? 'Zespół MC: ' + z.team : ''].filter(Boolean).map(esc).join(' · ') || 'Uzupełnij daty i zespół MC'}</div></div>
-      <button type="button" class="btn sm" data-act="zj-edit" aria-expanded="${open}">${open ? 'Gotowe' : 'Edytuj'}</button></div>
+      <div class="zj-sub">${[datesInTitle(z) ? '' : z.dates, z.team ? 'Zespół MC: ' + z.team : ''].filter(Boolean).map(esc).join(' · ') || (z.dates ? '' : 'Uzupełnij daty i zespół MC')}</div></div>
+      ${open ? '<button type="button" class="btn sm" data-act="zj-edit" aria-expanded="true">Gotowe</button>' : `<button type="button" class="ib zj-gear" data-act="zj-edit" aria-expanded="false" aria-label="Ustawienia zjazdu" title="Ustawienia zjazdu">${I('gear')}</button>`}</div>
     ${open ? `<label class="fld"><span>Nazwa</span><input id="z-${z.id}-title" data-zf="title" value="${esc(z.title)}"></label>
       <label class="fld"><span>Daty</span><input id="z-${z.id}-dates" data-zf="dates" value="${esc(z.dates)}" placeholder="np. 14-16.11"></label>
       <label class="fld"><span>Zespół MC (imiona po przecinku)</span><input id="z-${z.id}-team" data-zf="team" value="${esc(z.team)}"></label>
@@ -1403,8 +1092,8 @@ function editorHtml(){
     <div class="pill gl"><button type="button" class="ib" data-act="undo" aria-label="Cofnij" ${S.undo.some(u => u.id === m.id) ? '' : 'disabled'}>${I('undo')}</button><button type="button" class="ib" data-act="pop" data-k="meet" aria-label="Więcej" aria-expanded="${S.pop === 'meet'}">${I('more')}</button></div>
   </div></header>
   <main class="wrap">
-    <input class="title-input big-title" id="m-title" data-mf="title" value="${esc(m.title)}" aria-label="Nazwa spotkania" placeholder="Nazwa spotkania">
-    <div class="subline"><span>${INIT[m.initiative].name}${zj ? ' · ' + esc(zj.title) : ''}</span>${syncHtml()}</div>
+    <textarea class="title-input big-title${(m.title || '').length > 22 ? ' long' : ''}" id="m-title" data-mf="title" rows="1" enterkeyhint="done" aria-label="Nazwa spotkania" placeholder="Nazwa spotkania">${esc(m.title)}</textarea>
+    <div class="subline"><span>${esc(whereOf(m))}</span>${syncHtml()}</div>
     ${m.initiative === 'sandbox' ? `<div class="banner"><span>🧪 Ćwiczenie we wspólnej piaskownicy${m.author ? ' · zaczął(a): ' + esc(m.author) : ''}. Widzą je wszyscy z dostępem i każdy może je zmieniać.</span></div>` : ''}
     ${m.date && m.date < todayStr() && m.initiative !== 'sandbox' ? `<div class="banner"><span>Spotkanie z archiwum (${fmtDate(m.date)}). Nowe na jego bazie zrobisz w ⋯ → „Użyj jako bazy”.</span></div>` : ''}
     <div class="meta-row">
@@ -1418,16 +1107,6 @@ function editorHtml(){
   <div class="dock"><button type="button" class="play" data-act="stage">${I('play')}<span>Scena</span></button>${text ? '' : `<button type="button" class="fab gl${S.pop === 'add' ? ' open' : ''}" data-act="pop" data-k="add" aria-label="Dodaj blok albo przerywnik" aria-expanded="${S.pop === 'add'}">${I('plus')}</button>`}</div>
   <datalist id="dl-names">${names().map(n => `<option value="${esc(n)}"></option>`).join('')}</datalist>`;
 }
-function actualSec(m, it){ const a = (m && m.actual) || {}; return (a[it.id] || 0) + (it.children || []).reduce((s, c) => s + (a[c.id] || 0), 0); }
-function gapsOf(it, parent){
-  if (it.hidden || it.kind === 'divider' || (parent && parent.hidden)) return [];
-  if (it.kind === 'block' && (it.children || []).some(c => !c.hidden)) return [];
-  const g = [];
-  if (!it.leader && !(parent && parent.leader)) g.push('brak prowadzącego');
-  if (!it.say && !it.note) g.push('brak notatki');
-  return g;
-}
-function gapCount(m){ let n = 0; (m.items || []).forEach(b => { if (gapsOf(b, null).length) n++; (b.children || []).forEach(c => { if (gapsOf(c, b).length) n++; }); }); return n; }
 function headInner(it, parent){
   const open = S.expanded.has(it.id);
   const meta = it.leader || '';
@@ -1551,7 +1230,6 @@ function gameRecent(gid, ref, exceptMid){
     (m.items || []).forEach(function w(it){ if (it.gameId === gid && (!best || d < best.days)) best = { m, days: d }; (it.children || []).forEach(w); }); });
   return best;
 }
-const recentLabel = x => x.days === 0 ? 'w tym samym dniu' : x.days < 7 ? x.days + ' ' + pl(x.days, 'dzień', 'dni', 'dni') + ' od tego' : Math.round(x.days / 7) + ' ' + pl(Math.round(x.days / 7), 'tydzień', 'tygodnie', 'tygodni') + ' od tego';
 function gameMeta(g){
   return [GAME_CATS[g.cat] || '', g.energy ? ENERGY[g.energy] : '', hasMin(g.minutes) ? g.minutes + ' min' : '', g.people || ''].filter(Boolean);
 }
@@ -1718,7 +1396,7 @@ function helpHtml(){
   return `<h2>Instrukcja</h2><p>Pulpit MC służy do dwóch rzeczy: szybko przygotować plan spotkania i poprowadzić je z telefonu.</p>
   ${sec('Jak przygotować spotkanie?', `<ol><li>Wybierz zakładkę (Beloved, Source Youth albo SUM) i dotknij „+” na dole. Ten przycisk widzi osoba z dostępem do całej zakładki. Jeśli go nie masz, edytujesz spotkania, które Ci udostępniono.</li><li>W „Na bazie” wybierz szablon MC albo skopiuj plan z poprzedniego spotkania.</li><li>Dotknij punktu, żeby go otworzyć. Wpisz, kto prowadzi, co mówisz („Do powiedzenia”) i przypomnienie tylko dla siebie („Uwaga dla MC”).</li><li>Kolejność zmienisz, przeciągając za ≡. Punkt, który może wrócić, lepiej ukryć niż usuwać.</li><li>„Pokaż luki” zaznacza punkty bez prowadzącego albo bez notatki.</li><li>„📋 Przed sesją” (na Beloved i SY „Przed spotkaniem”) to notatka do przygotowania. Nie widać jej na scenie ani w linku sceny.</li></ol><p>Wszystko zapisuje się samo.</p>`, true)}
   ${sec('Jak pisać plan jak notatki?', `<p>W spotkaniu przełącz „Bloki” na „Tekst”. To ten sam plan: zmiana w tekście od razu jest w blokach i na odwrót.</p><ul><li><code># Blok</code>: linia z krzyżykiem zaczyna blok, np. <code># 🎳 Gra - Daniel</code>.</li><li>Zwykła linia to punkt. Po myślniku możesz dopisać imię: <code>Powitanie - Ola</code>.</li><li><code>- tekst</code> to to, co mówisz, a <code>* tekst</code> to uwaga tylko dla Ciebie.</li><li><code>--- Słowo / grupki ---</code> to przerywnik.</li><li><code>(ukryte)</code> na początku nazwy ukrywa punkt na scenie.</li></ul><p>Na scenie dotknij ☰ i wybierz „Cały tekst”, żeby czytać cały plan jak kartkę. Bieżący punkt jest podświetlony, a „Dalej” przewija do następnego.</p>`)}
-  ${sec('Jak prowadzić ze sceny?', `<ul><li>„Scena” otwiera plan od początku, a „▶ Scena od tego punktu” od wybranego miejsca.</li><li>„Dalej” albo przesunięcie palcem w lewo to następny punkt, ‹ to poprzedni. Nazwa następnego punktu jest na przycisku „Dalej”, a poprzedniego w szarej linii „było”.</li><li>☰ w lewym górnym rogu pokazuje cały plan. Dotknij punktu, żeby tam przejść.</li><li>A− i A+ zmieniają wielkość tekstu.</li><li>Żeby wyjść, przytrzymaj „Wyjdź”.</li><li>Czerwona kropka przy zegarze oznacza, że ekran może zgasnąć. Ustaw w telefonie dłuższą autoblokadę.</li></ul>`)}
+  ${sec('Jak prowadzić ze sceny?', `<ul><li>„Scena” otwiera plan od początku, a „▶ Scena od tego punktu” od wybranego miejsca.</li><li>„Dalej” albo przesunięcie palcem w lewo to następny punkt, ‹ to poprzedni. Nazwa następnego punktu jest na przycisku „Dalej”, a poprzedniego w szarej linii „było”.</li><li>☰ w lewym górnym rogu pokazuje cały plan. Dotknij punktu, żeby tam przejść.</li><li>Dwie ikonki obok „Wyjdź” przełączają widok: punkt po punkcie albo cały tekst z podświetlonym punktem.</li><li>Wielkość tekstu ustawisz w ⋯ → „Tekst sceny” (z podglądem).</li><li>Żeby wyjść, przytrzymaj „Wyjdź”.</li><li>Czerwona kropka przy zegarze oznacza, że ekran może zgasnąć. Ustaw w telefonie dłuższą autoblokadę.</li></ul>`)}
   ${sec('Jak dać plan komuś, kto nie ma konta?', `<p>W spotkaniu dotknij ⋯ → Udostępnij → „Wyślij link sceny”. Otworzy się w każdej przeglądarce, bez logowania. To kopia planu z tej chwili: po zmianach wyślij nowy link.</p>`)}
   ${sec('Jak korzystać z bazy gier?', `<ul><li>„Baza gier i ogłoszeń” w menu ⋯: szukaj po nazwie i opisie, filtruj po kategorii i energii, a „🎲 Losuj” podsunie grę, której dawno nie było.</li><li>W planie otwórz punkt i dotknij „🎳 Wstaw grę”. Czas, zasady i link trafią do planu.</li><li>Czerwony znacznik „była DD.MM” oznacza, że gra była w ostatnich 3 tygodniach.</li><li>Dopisuj zasady, miejsce i sprzęt. „Brak opisu” pokazuje, czego jeszcze brakuje.</li></ul>`)}
   ${canAnn() ? sec('Jak działają ogłoszenia?', `<p>W „Baza gier i ogłoszeń → Ogłoszenia” (menu ⋯) wpisz ogłoszenie raz, z datą ważności i grupą. W planie dotknij „📣 Wstaw ogłoszenie”, a zobaczysz tylko te aktualne w dniu spotkania.</p>`) : ''}
@@ -1846,7 +1524,13 @@ function createMeeting(){
   if (sum) { const ss = sessionsOf(s.zid); if (ss.some(x => typeof x.pos === 'number')) m.pos = ss.length; }
   S.meetings[m.id] = m; persist('meetings', m.id); S.sheet = null; openMeeting(m.id);
 }
-function stageData(m){ return { title: m.title, date: m.date, mc: m.mc, initiativeName: INIT[m.initiative].name + (m.zjazdId && S.zjazdy[m.zjazdId] ? ' · ' + S.zjazdy[m.zjazdId].title : ''), items: m.items }; }
+// „SUM · SUM 27–29.11” → „SUM 27–29.11”: nazwa zakładki tylko wtedy, gdy nie zaczyna nazwy zjazdu.
+function whereOf(m){
+  const name = INIT[m.initiative].name, zj = m.zjazdId && S.zjazdy[m.zjazdId];
+  if (!zj || !zj.title) return name;
+  return zj.title.toLowerCase().startsWith(name.toLowerCase()) ? zj.title : name + ' · ' + zj.title;
+}
+function stageData(m){ return { title: m.title, date: m.date, mc: m.mc, initiativeName: whereOf(m), items: m.items }; }
 function openStage(startId){
   const m = cur(); if (!m) return;
   S.view = 'stage';
@@ -1922,7 +1606,7 @@ document.addEventListener('click', e => {
     case 'search-close': S.search = false; S.q = ''; render(); break;
     case 'page': S.page = a.dataset.k; S.search = false; render(); window.scrollTo(0, 0); break;
     case 'page-back': S.page = null; render(); window.scrollTo(0, 0); break;
-    case 'fs': { let v = 30; try { const x = Number(localStorage.getItem('mc-stage-fs')); if (x >= 20 && x <= 60) v = x; } catch (err) {} lsSet('mc-stage-fs', String(Math.min(60, Math.max(20, v + Number(a.dataset.d))))); render(); break; }
+    case 'fs': lsSet('mc-stage-fs', String(Math.min(60, Math.max(20, stageFs() + Number(a.dataset.d))))); render(); break;
     case 'theme': { const v = a.dataset.v; if (v === 'auto') { try { localStorage.removeItem('mc-theme'); } catch (err) {} } else lsSet('mc-theme', v); applyTheme(v); render(); break; }
     case 'scena': { if (scenaHeld) { scenaHeld = false; break; } if (a.dataset.mid) { S.openId = a.dataset.mid; S.view = 'editor'; render(); openStage(); } break; }
     case 'scena-go': S.sheet = null; S.openId = a.dataset.mid; S.view = 'editor'; render(); openStage(); break;
@@ -1987,11 +1671,8 @@ document.addEventListener('click', e => {
     case 'stage-here': openStage(r.item.id); break;
     case 'reuse': { const src = S.meetings[a.dataset.mid]; S.sheet = { type: 'new', init: src.initiative, zid: src.initiative === 'sum' ? src.zjazdId : null, base: src.id }; render(); break; }
     case 'undo': doUndo(); break;
-    case 'gaps': S.gaps = !S.gaps; render(); break;
     case 'edit-mode': { const ta = $('#m-text'); if (ta && cur()) { clearTimeout(txTs[cur().id]); applyText(cur().id, ta.value, true); } S.editMode = a.dataset.v; lsSet('mc-edit-mode', S.editMode); render(); break; }
-    case 'clear-times': delete m.actual; delete m.actualAt; persist('meetings', m.id); render(); toast('Wyczyszczono zapisane czasy.'); break;
     case 'toggle': { const id = li.dataset.id; S.expanded.has(id) ? S.expanded.delete(id) : S.expanded.add(id); render(); break; }
-    case 'up': case 'down': { const j = r.index + (act === 'up' ? -1 : 1); if (j < 0 || j >= r.list.length) break; pushUndo(m, 'przesunięcie'); [r.list[r.index], r.list[j]] = [r.list[j], r.list[r.index]]; persist('meetings', m.id); render(); break; }
     case 'hide': pushUndo(m, r.item.hidden ? 'pokazanie' : 'ukrycie'); r.item.hidden = !r.item.hidden; persist('meetings', m.id); render(); break;
     case 'delete': { pushUndo(m, 'usunięcie'); r.list.splice(r.index, 1); m.trash = m.trash || []; m.trash.push({ item: r.item, parentId: r.parent ? r.parent.id : null, parentTitle: r.parent ? r.parent.title : '', index: r.index, at: Date.now() }); while (m.trash.length > 40) m.trash.shift(); persist('meetings', m.id); render(); toast('Usunięto „' + (r.item.title || 'Bez nazwy') + '”.', 'Cofnij', doUndo); break; }
     case 'add-child': { pushUndo(m, 'dodanie podpunktu'); const c = P(''); r.item.children.push(c); S.expanded.add(c.id); persist('meetings', m.id); render(); $('#f-' + c.id + '-title').focus(); break; }
@@ -2024,18 +1705,21 @@ document.addEventListener('input', e => {
   if (t.dataset.f && m) {
     const li = t.closest('[data-id]'), r = find(m, li.dataset.id); if (!r) return;
     const k = t.dataset.f;
-    r.item[k] = k === 'minutes' ? (t.value === '' ? null : Math.max(0, Number(t.value))) : t.value;
+    r.item[k] = t.value;
     li.querySelector(':scope > .item-row > .item-head').innerHTML = headInner(r.item, r.parent);
-    const tot = $('#m-total'); if (tot) tot.textContent = totalMin(m) + ' min';
     persist('meetings', m.id);
   } else if (t.dataset.mf && m) {
+    if (t.id === 'm-title') { if (/\n/.test(t.value)) t.value = t.value.replace(/\s*\n+\s*/g, ' '); t.classList.toggle('long', t.value.length > 22); autosize(t); }
     m[t.dataset.mf] = t.value; persist('meetings', m.id);
   } else if (t.dataset.zf) {
     const z = S.zjazdy[t.closest('[data-zid]').dataset.zid]; z[t.dataset.zf] = t.value; persist('zjazdy', z.id);
   }
 });
 document.addEventListener('toggle', e => { const d = e.target; if (!d.matches || !d.matches('details[data-prep]')) return; S.prepOpen = S.prepOpen || new Set(); const pid = d.dataset.prep; d.open ? S.prepOpen.add(pid) : S.prepOpen.delete(pid); if (d.open) { const t = d.querySelector('textarea'); if (t) autosize(t); } }, true);
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && (S.sheet || S.pop)) { S.sheet = null; S.pop = null; render(); } });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'm-title') { e.preventDefault(); e.target.blur(); return; }
+  if (e.key === 'Escape' && (S.sheet || S.pop)) { S.sheet = null; S.pop = null; render(); }
+});
 /* „▶ Scena” na liście: dotknięcie otwiera najbliższe spotkanie, przytrzymanie pozwala wybrać inne. */
 let scenaHeld = false, scenaT = null;
 document.addEventListener('pointerdown', e => { const b = e.target.closest('[data-act=scena]'); if (!b || b.disabled) return; scenaHeld = false; clearTimeout(scenaT); scenaT = setTimeout(() => { scenaHeld = true; try { navigator.vibrate && navigator.vibrate(10); } catch (err) {} S.sheet = { type: 'scena-pick' }; render(); }, 480); });
